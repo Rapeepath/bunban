@@ -1,0 +1,21 @@
+/** English alt text for each photo in ../photo-credits.json, keyed by slug */
+export const PHOTO_ALT_EN: Record<string, string> = {
+  'isan-ricefield': 'Lush green rice fields in Sakon Nakhon, with a wooden field hut and large trees under a blue sky',
+  'rice-harvest': 'A farmer in a hat bending to cut golden rice with a sickle in a paddy field, Surin province',
+  'sticky-rice': 'Two conical bamboo baskets of sticky rice on a steamer pot over a clay stove, with steam rising',
+  'som-tam': 'Papaya som tam topped with peanuts, with tomatoes, long beans and dried shrimp, on a red floral plate',
+  larb: 'Larb moo (minced pork salad) scattered with mint leaves and served with fresh vegetables, with sticky rice and side greens behind',
+  'gai-yang': 'Grilled chicken with golden-brown crackling skin on a blue-and-white porcelain plate',
+  'sai-krok': 'Glossy red, round grilled Isan sausages with cucumber, ginger, peanuts and spring onions on a banana leaf',
+  'nam-tok': 'Sliced grilled pork neck with jaew dipping sauce and parsley on a white plate',
+  jaew: 'A small bowl of chilli dip in front of a plate of fresh vegetables, including Thai aubergines, cucumber and leafy greens',
+  'tom-saep': 'Clear tom saep soup in an aluminium hotpot, with meat, lemongrass and herbs, on a wooden table',
+  'khao-niao-mamuang': 'Sticky rice in coconut cream topped with toasted mung beans, beside ripe yellow mango on a banana leaf on a white plate',
+  khaen: 'A Lao man playing the khaen (bamboo mouth organ) on the veranda of a wooden house among green trees',
+  'indigo-cloth': 'Indigo-dyed woven cloth in shades of deep and pale blue on show at an indigo textile exhibition in Sakon Nakhon',
+  'shared-meal': 'Som tam, larb moo and sticky rice in a kratip (woven sticky-rice basket), with cucumber, fresh vegetables, cabbage and Thai basil',
+  'mao-berry': 'Clusters of ripe red and deep purple mak mao berries hanging from a branch among green leaves',
+  'clay-jar': 'A potter finishing an earthenware jar, surrounded by jars and large water pots in a pottery village in Laos',
+  'butterfly-pea': 'A bright blue butterfly pea flower in full bloom among green leaves',
+  lemongrass: 'Fresh lemongrass tied in a bundle on a wooden board, beside a bowl of yellow curry',
+}

@@ -1,0 +1,212 @@
+/* Hero: indigo stage, the woven heart, a loom band along the bottom */
+.hero {
+  background: var(--indigo);
+  color: var(--white);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 40px;
+  padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 72px);
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6.2vw, 5rem);
+  line-height: 1.2;
+}
+.hero h1 span {
+  display: block;
+}
+.hero .lede {
+  margin-block: 24px 32px;
+  color: var(--indigo-100);
+}
+.hero__art {
+  justify-self: center;
+  width: min(100%, 440px);
+}
+.hero-loom {
+  width: 100%;
+  height: auto;
+}
+html.motion-ok .hero-loom__row {
+  animation: loom-row 0.01s steps(1, end) both;
+  animation-delay: calc(0.25s + var(--i) * 0.13s);
+}
+@keyframes loom-row {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  /* phones: a small heart above the headline, so the buttons stay on the first screen */
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-block: 28px 36px;
+  }
+  .hero__art {
+    order: -1;
+    width: min(36%, 140px);
+    justify-self: start;
+  }
+  .hero .lede {
+    margin-block: 16px 24px;
+  }
+}
+
+/* Range */
+.range__note {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin-bottom: 28px;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+.range__note--soft {
+  color: var(--leaf);
+  font-weight: 600;
+}
+.range__more {
+  margin-top: 32px;
+}
+
+/* Story band with a photo mosaic */
+.story-band__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.story-band__copy {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.story-band__copy p {
+  max-width: 44ch;
+}
+.mosaic {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-rows: 180px 140px 160px;
+  gap: 10px;
+}
+.mosaic .photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.mosaic__a {
+  grid-row: 1 / 3;
+}
+.mosaic__b {
+  grid-row: 1 / 2;
+}
+.mosaic__c {
+  grid-row: 2 / 4;
+}
+.mosaic__d {
+  grid-row: 3 / 4;
+}
+@media (max-width: 860px) {
+  .story-band__grid {
+    grid-template-columns: 1fr;
+  }
+  .mosaic {
+    grid-template-rows: 150px 110px 130px;
+  }
+}
+
+/* Pairing teaser */
+.pair-teaser__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+.pair-teaser__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--r-panel);
+}
+.pair-teaser__item h3 {
+  margin-top: 12px;
+  font-size: var(--fs-lg);
+}
+.pair-teaser__item p {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+@media (max-width: 860px) {
+  .pair-teaser__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Where to buy + catering + partners */
+.duo__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.duo__card {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* the call to action lines up along the bottom of all three */
+  gap: 10px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--r-panel);
+  color: var(--ink);
+  text-decoration: none;
+}
+.duo__card p {
+  max-width: 38ch;
+}
+.duo__card--indigo {
+  background: var(--indigo-100);
+}
+.duo__card--pink {
+  background: var(--pink-100);
+}
+.duo__card--turmeric {
+  background: var(--turmeric-100);
+}
+.duo__go {
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--pink-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.duo__card:hover .duo__go {
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 860px) {
+  .duo__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Follow */
+.follow__inner {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+}
+.follow__inner p {
+  color: var(--indigo-200);
+}
+.follow__row {
+  justify-content: center;
+  margin-top: 10px;
+}

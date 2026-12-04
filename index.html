@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="บุญบ้านหวานใจ สาโทข้าวเหนียวอีสานและเครื่องดื่มไม่มีแอลกอฮอล์ทุ่งหอม เรื่องราวและผลงาน สาขาและจุดจำหน่าย บทความและข่าว" />
+    <meta name="theme-color" content="#1c2566" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>บุญบ้านหวานใจ</title>
+    <script>
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+      // English pages live under /en; set the language before the first paint
+      if (location.pathname === '/en' || location.pathname.indexOf('/en/') === 0) document.documentElement.lang = 'en'
+      // The hero's loom animation only runs when the visitor hasn't asked for less motion
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

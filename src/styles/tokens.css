@@ -1,0 +1,63 @@
+/*
+ * บุญบ้านหวานใจ design tokens.
+ * Colours come from the things on an Isan table: คราม indigo cloth, silk-pink weft, ขมิ้น turmeric,
+ * ใบตอง banana leaf, หมากเม่า berry and the white of steamed sticky rice. Indigo is the ink and the
+ * stage; pink and turmeric are the weft that runs through it.
+ */
+:root {
+  --indigo-950: #10164a;
+  --indigo: #1c2566;
+  --indigo-700: #2c3888;
+  --indigo-200: #c9cde6;
+  --indigo-100: #e8eaf5;
+  --indigo-50: #f3f4fa;
+
+  --pink: #ee4d87; /* decorative weft, large text on indigo only */
+  --pink-ink: #c0215c; /* text and buttons on light floors (5.9:1 on white) */
+  --pink-100: #fde4ee;
+
+  --turmeric: #f5b421;
+  --turmeric-100: #fdf0cc;
+
+  --leaf: #2b774a; /* non-alcoholic coding (5.4:1 on white) */
+  --leaf-100: #dcefe2;
+
+  --mao: #7a1f4b; /* sato coding */
+  --mao-100: #f5e1ea;
+
+  --rice: #f6f3eb;
+  --white: #ffffff;
+
+  --ink: #171c45;
+  --ink-2: #4b5075; /* secondary text (7.4:1 on white) */
+  --line: #dcdeea;
+  --line-strong: #b9bdd6;
+
+  --focus: #f5b421;
+
+  --font-display: 'Chonburi', 'Anuphan Variable', serif;
+  --font-body: 'Anuphan Variable', 'Anuphan', 'Noto Sans Thai', 'Leelawadee UI', sans-serif;
+
+  /* Type scale (16 · 18 · 21 · 24 · 30 · 36 · 48 · 60 · 72), Thai sizes run one step larger than Latin */
+  --fs-xs: 0.875rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.3125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 1.875rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: 3rem;
+  --fs-5xl: 3.75rem;
+
+  /* Radii follow hierarchy: fields are tight, panels soft, chips and buttons fully round */
+  --r-field: 6px;
+  --r-panel: 18px;
+  --r-pill: 999px;
+
+  --gutter: clamp(16px, 4vw, 40px);
+  --measure: 66ch;
+  --page: 1200px;
+
+  --shadow-lift: 0 1px 0 rgba(16, 22, 74, 0.08), 0 12px 32px -18px rgba(16, 22, 74, 0.45);
+  --header-h: 68px;
+}
