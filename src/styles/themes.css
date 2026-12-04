@@ -1,0 +1,1572 @@
+/* =========================================================================
+   DEMO THEME SWITCHER BAR (inside .demo-bar)
+   ========================================================================= */
+.demo-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  text-align: left;
+}
+
+.demo-bar__text {
+  margin: 0;
+  flex: 1 1 320px;
+}
+
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.theme-switcher__label {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-right: 2px;
+}
+
+.theme-switcher a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 2px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.theme-switcher a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.theme-switcher a[aria-current='true'] {
+  background: var(--turmeric);
+  border-color: var(--turmeric);
+  color: var(--indigo-950);
+}
+
+.theme-switcher__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  flex: none;
+}
+
+.theme-switcher a[aria-current='true'] .theme-switcher__dot {
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 720px) {
+  .demo-bar__inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* =========================================================================
+   THEME 1 (/1) — แนวสีสันสดใส งานบุญอีสานร่วมสมัย (Vibrant Festival & Khit Pop)
+   Full-bleed indigo hero & page banners, colorful woven khit bands, playful
+   rounded 22px cards, pill buttons, circular pink step badges, lively hover lift.
+   ========================================================================= */
+:root[data-theme='1'] {
+  --r-panel: 22px;
+  --r-pill: 999px;
+}
+
+/* Vibrant colored hero stage */
+:root[data-theme='1'] .home-hero {
+  margin-top: var(--space-6);
+  padding: clamp(28px, 4.5vw, 56px);
+  border-radius: 28px;
+  background: radial-gradient(circle at 14% 18%, rgba(238, 77, 135, 0.28), transparent 46%),
+    radial-gradient(circle at 86% 84%, rgba(245, 180, 33, 0.22), transparent 44%),
+    var(--indigo);
+  color: var(--white);
+  box-shadow: 0 24px 48px -28px rgba(16, 22, 74, 0.65);
+}
+
+:root[data-theme='1'] .home-hero .view-heading {
+  color: var(--white);
+}
+
+:root[data-theme='1'] .home-hero .lead {
+  color: var(--indigo-100);
+}
+
+:root[data-theme='1'] .home-hero .button {
+  background: var(--turmeric);
+  border-color: var(--turmeric);
+  color: var(--indigo-950);
+}
+
+:root[data-theme='1'] .home-hero .button:hover {
+  background: #ffc540;
+  border-color: #ffc540;
+}
+
+:root[data-theme='1'] .home-hero .text-link {
+  color: #ffffff;
+  text-decoration-color: var(--turmeric);
+}
+
+:root[data-theme='1'] .home-hero .text-link:hover {
+  color: var(--turmeric);
+}
+
+:root[data-theme='1'] .home-hero .visual-slot--hero {
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 18px 36px -18px rgba(10, 14, 48, 0.6);
+}
+
+/* Vibrant colored page-intro banner on inner pages */
+:root[data-theme='1'] .page-intro {
+  margin-top: var(--space-6);
+  padding: clamp(28px, 4vw, 48px);
+  border: 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at 90% 15%, rgba(238, 77, 135, 0.26), transparent 42%),
+    var(--indigo);
+  color: var(--white);
+}
+
+:root[data-theme='1'] .page-intro .view-heading {
+  color: var(--white);
+}
+
+:root[data-theme='1'] .page-intro .lead {
+  color: var(--indigo-100);
+}
+
+:root[data-theme='1'] .page-intro .crumbs,
+:root[data-theme='1'] .page-intro .crumbs a {
+  color: var(--indigo-200);
+}
+
+:root[data-theme='1'] .page-intro .card-meta {
+  color: var(--turmeric) !important;
+}
+
+/* Playful circular numbered steps */
+:root[data-theme='1'] .step-item {
+  padding: var(--space-5);
+  border-top: 0;
+  border: 2px solid var(--indigo-100);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+}
+
+:root[data-theme='1'] .step-item::before {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink-100);
+  color: var(--pink-ink);
+  font-size: 24px;
+}
+
+:root[data-theme='1'] .step-item:nth-child(2)::before {
+  background: var(--turmeric-100);
+  color: #7c5200;
+}
+
+:root[data-theme='1'] .step-item:nth-child(3)::before {
+  background: var(--leaf-100);
+  color: var(--leaf);
+}
+
+/* Lively card hover lift */
+:root[data-theme='1'] .product-card,
+:root[data-theme='1'] .partner-card,
+:root[data-theme='1'] .branch-card,
+:root[data-theme='1'] .catering-type {
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  :root[data-theme='1'] .product-card:hover,
+  :root[data-theme='1'] .partner-card:hover,
+  :root[data-theme='1'] .branch-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px -20px rgba(16, 22, 74, 0.45);
+  }
+}
+
+/* =========================================================================
+   THEME 2 (/2) — แนวน่าเชื่อถือ ภูมิฐาน (Trustworthy Editorial & Heritage Institution)
+   2-tier centered classic masthead header, warm mulberry paper, deep pandan
+   forest green, aged brass & earthenware ink, Trirong serif + Sarabun looped body,
+   sharp architectural corners, double-hairline print rules, framed gallery mats,
+   editorial 2-column section heads, and centered formal certificate Age Gate.
+   ========================================================================= */
+:root[data-theme='2'] {
+  --indigo-950: #11261d;
+  --indigo: #163327;
+  --indigo-700: #224a3a;
+  --indigo-200: #c4d2c8;
+  --indigo-100: #e2ebe4;
+  --indigo-50: #edf2ed;
+
+  --pink: #a67c32;
+  --pink-ink: #84371d;
+  --pink-100: #f4e3d8;
+
+  --turmeric: #c49238;
+  --turmeric-100: #f3ead3;
+
+  --leaf: #1e523a;
+  --leaf-100: #dcebe2;
+
+  --mao: #7d321c;
+  --mao-100: #f2dfd7;
+
+  --rice: #ece6d8;
+  --white: #fbf9f4;
+
+  --ink: #201d19;
+  --ink-2: #574f46;
+  --line: #d3c8b4;
+  --line-strong: #b0a188;
+  --focus: #c49238;
+
+  --font-display: 'Trirong', 'Sarabun', serif;
+  --font-body: 'Sarabun', 'Noto Sans Thai', sans-serif;
+
+  --r-field: 2px;
+  --r-panel: 4px;
+  --r-pill: 3px;
+
+  --shadow-lift: none;
+}
+
+:root[data-theme='2'] body {
+  background: #f4efe4;
+}
+
+/* Classic editorial font weights */
+:root[data-theme='2'] .view-heading,
+:root[data-theme='2'] .section-head h2,
+:root[data-theme='2'] .home-story h2,
+:root[data-theme='2'] .story-feature h2,
+:root[data-theme='2'] .content-card h3,
+:root[data-theme='2'] .category-name,
+:root[data-theme='2'] .product-content h2,
+:root[data-theme='2'] .article-card h2,
+:root[data-theme='2'] .portfolio-item h2,
+:root[data-theme='2'] .branch-card h3,
+:root[data-theme='2'] .award-item h3,
+:root[data-theme='2'] .partner-card h3,
+:root[data-theme='2'] .catering-type h3,
+:root[data-theme='2'] .form-intro h2,
+:root[data-theme='2'] .company-info h2,
+:root[data-theme='2'] .brand-name,
+:root[data-theme='2'] .footer-title,
+:root[data-theme='2'] .age-copy h1,
+:root[data-theme='2'] .age-seal b,
+:root[data-theme='2'] .contact-close h2,
+:root[data-theme='2'] .pair-result__dish h3,
+:root[data-theme='2'] .pair-item__name {
+  font-weight: 600;
+}
+
+/* 2-Tier Centered Institutional Masthead Header on Desktop */
+:root[data-theme='2'] .site-header {
+  background: #fbf9f4;
+  border-bottom: 3px double var(--line-strong);
+  position: relative;
+}
+
+@media (min-width: 1320px) {
+  :root[data-theme='2'] .head-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-top: 18px;
+    padding-bottom: 6px;
+    position: relative;
+  }
+  :root[data-theme='2'] .brand {
+    padding-bottom: 14px;
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+  :root[data-theme='2'] .brand-name {
+    font-size: 28px;
+  }
+  :root[data-theme='2'] .head-tools {
+    position: absolute;
+    top: 18px;
+    right: 0;
+  }
+  :root[data-theme='2'] .primary-nav {
+    width: 100%;
+    justify-content: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    gap: 6px;
+  }
+}
+
+:root[data-theme='2'] .brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  background: #163327;
+  border: 2px solid #c49238;
+  box-shadow: none;
+}
+
+:root[data-theme='2'] .primary-nav a {
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+:root[data-theme='2'] .primary-nav a[aria-current='page'] {
+  background: transparent;
+  color: #163327;
+  border-bottom: 2px solid #84371d;
+  text-decoration: none;
+}
+
+/* Editorial Monograph Hero with Brass Left Rule & Double-Matted Visual */
+:root[data-theme='2'] .home-hero {
+  padding-block: var(--space-10) var(--space-10);
+  border-bottom: 3px double var(--line-strong);
+}
+
+@media (min-width: 761px) {
+  :root[data-theme='2'] .home-hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+@media (max-width: 760px) {
+  :root[data-theme='2'] .home-hero {
+    grid-template-columns: 1fr;
+  }
+  :root[data-theme='2'] .home-hero .visual-slot--hero {
+    min-height: 240px;
+  }
+}
+
+:root[data-theme='2'] .home-hero-copy {
+  padding-left: var(--space-6);
+  border-left: 4px solid #c49238;
+}
+
+:root[data-theme='2'] .home-hero .visual-slot--hero {
+  min-height: 400px;
+  padding: 14px;
+  background: #fbf9f4;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 10px #fbf9f4, inset 0 0 0 11px var(--line);
+}
+
+/* Monograph Page Intro (2-column formal split on desktop, double bottom rule) */
+:root[data-theme='2'] .page-intro {
+  padding-block: var(--space-10) var(--space-8);
+  border-bottom: 3px double var(--line-strong);
+}
+
+@media (min-width: 960px) {
+  :root[data-theme='2'] .page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: 12px var(--column-gap);
+  }
+  :root[data-theme='2'] .page-intro .crumbs,
+  :root[data-theme='2'] .page-intro .card-meta {
+    grid-column: 1 / -1;
+  }
+  :root[data-theme='2'] .page-intro .lead {
+    margin-top: 0;
+  }
+}
+
+/* Editorial Double Rules & Sharp Framed Print Cards */
+:root[data-theme='2'] .section--ruled {
+  border-top: 3px double var(--line);
+}
+
+:root[data-theme='2'] .section--soft {
+  background: #ece6d8;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+:root[data-theme='2'] .visual-slot {
+  background: #ece6d8;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+:root[data-theme='2'] .visual-slot::before,
+:root[data-theme='2'] .visual-slot::after {
+  border-radius: 0;
+  inset: 12px;
+  width: auto;
+  aspect-ratio: auto;
+  border: 1px solid rgba(22, 51, 39, 0.22);
+  opacity: 1;
+}
+
+:root[data-theme='2'] .visual-slot::after {
+  inset: 18px;
+  border-color: rgba(196, 146, 56, 0.45);
+}
+
+:root[data-theme='2'] .visual-caption {
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  background: #fbf9f4;
+  color: #163327;
+  box-shadow: none;
+}
+
+:root[data-theme='2'] .step-item {
+  border-top: 3px double #163327;
+}
+
+:root[data-theme='2'] .step-item::before {
+  content: counter(steps, decimal-leading-zero);
+  color: #84371d;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='2'] .product-card,
+:root[data-theme='2'] .partner-card,
+:root[data-theme='2'] .form-panel,
+:root[data-theme='2'] .branch-card,
+:root[data-theme='2'] .catering-type,
+:root[data-theme='2'] .policy-block,
+:root[data-theme='2'] .pair-item,
+:root[data-theme='2'] .pair-result__dish,
+:root[data-theme='2'] .principles li {
+  box-shadow: none;
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+  background: #fbf9f4;
+}
+
+:root[data-theme='2'] .product-visual::before,
+:root[data-theme='2'] .product-visual::after {
+  border-radius: 0;
+  transform: none;
+  inset: 14px;
+  width: auto;
+  aspect-ratio: auto;
+  border-color: rgba(22, 51, 39, 0.25);
+}
+
+:root[data-theme='2'] .product-visual::after {
+  inset: 20px;
+  border-color: rgba(196, 146, 56, 0.45);
+}
+
+:root[data-theme='2'] .branch-card,
+:root[data-theme='2'] .catering-type {
+  border-top: 3px solid #163327;
+}
+
+:root[data-theme='2'] .award-mark {
+  border-style: double;
+  border-width: 4px;
+  border-color: #c49238;
+  background: #fbf9f4;
+  color: #163327;
+}
+
+:root[data-theme='2'] .social-band {
+  background: #fbf9f4;
+  border: 1px solid var(--line-strong);
+  border-left: 5px solid #163327;
+  border-radius: 2px;
+}
+
+:root[data-theme='2'] .contact-close {
+  background: #163327;
+  border: 1px solid #c49238;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+:root[data-theme='2'] .button-on-dark {
+  background: #c49238;
+  border-color: #c49238;
+  color: #11261d;
+}
+
+:root[data-theme='2'] .button-on-dark:hover {
+  background: #d8a952;
+  border-color: #d8a952;
+}
+
+:root[data-theme='2'] .req-tag {
+  border-radius: 2px;
+  background: #f3ead3;
+  color: #5c3a00;
+  border-color: #c49238;
+}
+
+:root[data-theme='2'] .taste li {
+  border-radius: 2px;
+  background: #f2dfd7;
+  color: #6b2712;
+}
+
+:root[data-theme='2'] .lang-switch,
+:root[data-theme='2'] .lang-switch a {
+  border-radius: 2px;
+}
+
+/* Centered Formal Certificate Age Gate (completely different layout from Theme 1!) */
+:root[data-theme='2'] .age-view {
+  background: #163327;
+}
+
+:root[data-theme='2'] .age-card {
+  max-width: 680px;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  padding: clamp(28px, 5vw, 52px);
+  background: #fbf9f4;
+  color: #201d19;
+  border: 2px solid #c49238;
+  border-radius: 3px;
+  outline: 6px solid #fbf9f4;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+:root[data-theme='2'] .age-seal {
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px double #d3c8b4;
+  border-radius: 0;
+  box-shadow: none;
+  padding-bottom: var(--space-5);
+}
+
+:root[data-theme='2'] .age-seal::before,
+:root[data-theme='2'] .age-seal::after {
+  display: none;
+}
+
+:root[data-theme='2'] .age-seal-content {
+  padding: 0;
+}
+
+:root[data-theme='2'] .age-seal b {
+  font-size: clamp(32px, 4vw, 44px);
+  color: #163327;
+}
+
+:root[data-theme='2'] .age-seal span {
+  color: #574f46;
+}
+
+:root[data-theme='2'] .age-copy h1 {
+  max-width: none;
+  margin-inline: auto;
+  font-size: clamp(28px, 3.6vw, 38px);
+  color: #163327;
+}
+
+:root[data-theme='2'] .age-copy p {
+  margin-inline: auto;
+  color: #201d19;
+}
+
+:root[data-theme='2'] .age-copy .age-disclaimer,
+:root[data-theme='2'] .age-note {
+  color: #574f46;
+  border-top-color: #d3c8b4;
+}
+
+:root[data-theme='2'] .age-choice {
+  background: #163327;
+  border-color: #163327;
+  color: #fbf9f4;
+  border-radius: 3px;
+}
+
+:root[data-theme='2'] .age-choice:hover {
+  background: #224a3a;
+  border-color: #224a3a;
+}
+
+:root[data-theme='2'] .age-choice-secondary {
+  background: transparent;
+  color: #163327;
+  border-color: #163327;
+}
+
+:root[data-theme='2'] .age-choice-secondary:hover {
+  background: #ece6d8;
+}
+
+/* =========================================================================
+   THEME 3 (/3) — แนวหรูหรามินิมอล แกลเลอรีห้องชิมยามค่ำ (Contemporary Dark Gallery & Bento)
+   Translucent dark-glass floating header, dramatic centered widescreen hero (21:9),
+   centered ambient-glow page intros with 72px gold divider, asymmetric Bento grids
+   (featured horizontal top card + paired cards), glowing timeline rail steps,
+   and minimalist vertical cinematic Age Gate.
+   ========================================================================= */
+:root[data-theme='3'] {
+  --indigo-950: #0c0913;
+  --indigo: #e8b84b;
+  --indigo-700: #f4ca68;
+  --indigo-200: #c2b8cf;
+  --indigo-100: #2b233d;
+  --indigo-50: #211a30;
+
+  --pink: #d95b82;
+  --pink-ink: #f089a9;
+  --pink-100: #3d1d2f;
+
+  --turmeric: #e8b84b;
+  --turmeric-100: #332813;
+
+  --leaf: #68c493;
+  --leaf-100: #173326;
+
+  --mao: #f089a9;
+  --mao-100: #3d1d2f;
+
+  --rice: #191425;
+  --white: #0f0c17;
+
+  --ink: #f5f0e8;
+  --ink-2: #bfb5cc;
+  --line: #302744;
+  --line-strong: #4a3d66;
+  --focus: #e8b84b;
+
+  --font-display: 'Pridi', 'IBM Plex Sans Thai', serif;
+  --font-body: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
+
+  --r-field: 4px;
+  --r-panel: 14px;
+  --r-pill: 6px;
+
+  --shadow-lift: 0 18px 42px -24px rgba(0, 0, 0, 0.85);
+}
+
+:root[data-theme='3'] html,
+:root[data-theme='3'] body {
+  background: #0f0c17;
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .demo-bar {
+  background: #08060d;
+  color: #bfb5cc;
+  border-bottom: 1px solid rgba(232, 184, 75, 0.22);
+}
+
+/* Floating translucent dark-glass header */
+:root[data-theme='3'] .site-header {
+  background: rgba(15, 12, 23, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(232, 184, 75, 0.2);
+}
+
+:root[data-theme='3'] .brand-mark {
+  background: transparent;
+  border: 1.5px solid #e8b84b;
+  border-radius: 50%;
+}
+
+:root[data-theme='3'] .brand-name {
+  color: #f5f0e8;
+  font-weight: 600;
+}
+
+:root[data-theme='3'] .primary-nav a {
+  color: #dcd4e6;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+
+:root[data-theme='3'] .primary-nav a:hover {
+  background: transparent;
+  color: #e8b84b;
+}
+
+:root[data-theme='3'] .primary-nav a[aria-current='page'] {
+  background: transparent;
+  color: #e8b84b;
+  border-bottom-color: #e8b84b;
+  text-decoration: none;
+}
+
+:root[data-theme='3'] .menu-toggle {
+  background: #1b1629;
+  color: #f5f0e8;
+  border-color: #4a3d66;
+}
+
+:root[data-theme='3'] .primary-nav[data-open='true'] {
+  background: #151121;
+  border-color: #4a3d66;
+}
+
+:root[data-theme='3'] .lang-switch {
+  background: #1b1629;
+  border-color: #4a3d66;
+}
+
+:root[data-theme='3'] .lang-switch a {
+  color: #bfb5cc;
+}
+
+:root[data-theme='3'] .lang-switch a[aria-current='true'] {
+  background: #e8b84b;
+  color: #0f0c17;
+}
+
+/* Centered Cinematic Widescreen Hero (stacked vertically: headline top + 21:9 gallery bottom) */
+:root[data-theme='3'] .home-hero {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  padding-block: clamp(48px, 7vw, 88px) var(--space-10);
+  gap: var(--space-8);
+  background: radial-gradient(ellipse 65% 45% at 50% 10%, rgba(232, 184, 75, 0.12), transparent 70%);
+}
+
+:root[data-theme='3'] .home-hero-copy {
+  max-width: 780px;
+  display: grid;
+  justify-items: center;
+}
+
+:root[data-theme='3'] .home-hero .view-heading {
+  max-width: 18ch;
+  font-size: clamp(42px, 6.8vw, 78px);
+}
+
+:root[data-theme='3'] .home-hero .lead {
+  max-width: 56ch;
+}
+
+:root[data-theme='3'] .home-hero .actions {
+  justify-content: center;
+}
+
+:root[data-theme='3'] .home-hero .visual-slot--hero {
+  min-height: 320px;
+  aspect-ratio: 21 / 9;
+  border-radius: 18px;
+  background: radial-gradient(circle at 25% 40%, rgba(217, 91, 130, 0.28), transparent 48%),
+    radial-gradient(circle at 75% 60%, rgba(232, 184, 75, 0.2), transparent 46%),
+    #1a1426;
+  border: 1px solid rgba(232, 184, 75, 0.35);
+}
+
+/* Centered Gallery Page Intro with 72px Gold Rule */
+:root[data-theme='3'] .page-intro {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  padding-block: var(--space-11) var(--space-9);
+  border-bottom: 1px solid rgba(232, 184, 75, 0.18);
+  background: radial-gradient(ellipse 55% 60% at 50% 0%, rgba(232, 184, 75, 0.1), transparent 75%);
+}
+
+:root[data-theme='3'] .page-intro::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-top: var(--space-5);
+  background: linear-gradient(90deg, transparent, #e8b84b, transparent);
+}
+
+:root[data-theme='3'] .page-intro .crumbs {
+  justify-content: center;
+}
+
+/* Asymmetric Bento Grids on Desktop (Item 1 featured full-width horizontal + remaining cards paired) */
+@media (min-width: 960px) {
+  :root[data-theme='3'] .grid-3,
+  :root[data-theme='3'] .article-grid,
+  :root[data-theme='3'] .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-theme='3'] .article-grid > :first-child,
+  :root[data-theme='3'] .portfolio-grid > :first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: var(--column-gap);
+    padding: var(--space-6);
+    border-radius: 16px;
+    border: 1px solid rgba(232, 184, 75, 0.28);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  }
+
+  :root[data-theme='3'] .article-grid > :first-child .visual-slot,
+  :root[data-theme='3'] .portfolio-grid > :first-child .visual-slot {
+    grid-row: 1 / span 5;
+    margin-bottom: 0;
+  }
+
+  :root[data-theme='3'] .grid-3 > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Luminous Horizontal Rail Steps */
+:root[data-theme='3'] .step-item {
+  border-top: 1px solid rgba(232, 184, 75, 0.35);
+  position: relative;
+  padding-top: var(--space-6);
+}
+
+:root[data-theme='3'] .step-item::before {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f0c17;
+  border: 1.5px solid #e8b84b;
+  color: #e8b84b;
+  font-size: 16px;
+  margin-top: -42px;
+  margin-bottom: var(--space-4);
+}
+
+/* Typography & Dark Surface Colors */
+:root[data-theme='3'] .view-heading,
+:root[data-theme='3'] .section-head h2,
+:root[data-theme='3'] .home-story h2,
+:root[data-theme='3'] .story-feature h2,
+:root[data-theme='3'] .content-card h3,
+:root[data-theme='3'] .category-name,
+:root[data-theme='3'] .product-content h2,
+:root[data-theme='3'] .article-card h2,
+:root[data-theme='3'] .portfolio-item h2,
+:root[data-theme='3'] .branch-card h3,
+:root[data-theme='3'] .award-item h3,
+:root[data-theme='3'] .partner-card h3,
+:root[data-theme='3'] .partner-group h3,
+:root[data-theme='3'] .partner-cta h2,
+:root[data-theme='3'] .catering-type h3,
+:root[data-theme='3'] .form-intro h2,
+:root[data-theme='3'] .company-info h2,
+:root[data-theme='3'] .company-social-box h3,
+:root[data-theme='3'] .policy-block h2,
+:root[data-theme='3'] .article-body h2,
+:root[data-theme='3'] .social-band h2,
+:root[data-theme='3'] .principles h3,
+:root[data-theme='3'] .pair-result__dish h3,
+:root[data-theme='3'] .pair-result__drinks > h3,
+:root[data-theme='3'] .pair-item__name,
+:root[data-theme='3'] .step-item h3 {
+  color: #f5f0e8;
+  font-weight: 600;
+}
+
+:root[data-theme='3'] .button {
+  background: #e8b84b;
+  border-color: #e8b84b;
+  color: #0f0c17;
+}
+
+:root[data-theme='3'] .button:hover:not(:disabled) {
+  background: #f5ca66;
+  border-color: #f5ca66;
+  color: #0f0c17;
+}
+
+:root[data-theme='3'] .button-secondary {
+  background: transparent;
+  border-color: rgba(232, 184, 75, 0.7);
+  color: #e8b84b;
+}
+
+:root[data-theme='3'] .button-secondary:hover:not(:disabled) {
+  background: rgba(232, 184, 75, 0.14);
+  color: #f5ca66;
+}
+
+:root[data-theme='3'] .text-link {
+  color: #e8b84b;
+}
+
+:root[data-theme='3'] .text-link:hover {
+  color: #f5ca66;
+}
+
+/* Minimalist Vertical Cinematic Age Gate (completely different from /1 and /2!) */
+:root[data-theme='3'] .age-view {
+  background: radial-gradient(circle at 50% 22%, rgba(232, 184, 75, 0.14), transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(217, 91, 130, 0.14), transparent 50%),
+    #0f0c17;
+}
+
+:root[data-theme='3'] .age-card {
+  max-width: 620px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-5);
+}
+
+:root[data-theme='3'] .age-seal {
+  min-height: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(232, 184, 75, 0.55);
+  box-shadow: 0 0 60px -15px rgba(232, 184, 75, 0.35);
+}
+
+:root[data-theme='3'] .age-seal::before {
+  inset: 10px;
+  border-radius: 50%;
+  border-color: rgba(217, 91, 130, 0.45);
+}
+
+:root[data-theme='3'] .age-seal::after {
+  display: none;
+}
+
+:root[data-theme='3'] .age-seal-content {
+  padding: 12px;
+  gap: 4px;
+}
+
+:root[data-theme='3'] .age-seal b {
+  font-size: 26px;
+  color: #e8b84b;
+}
+
+:root[data-theme='3'] .age-seal span {
+  font-size: 11px;
+  margin-top: 0;
+}
+
+:root[data-theme='3'] .age-copy h1 {
+  max-width: none;
+  margin-inline: auto;
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .age-copy p {
+  margin-inline: auto;
+  color: #e2dae9;
+}
+
+:root[data-theme='3'] .age-view {
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .age-copy .age-disclaimer,
+:root[data-theme='3'] .age-note,
+:root[data-theme='3'] .age-advice {
+  color: #c2b8cf;
+}
+
+:root[data-theme='3'] .age-advice summary {
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .age-lang-bar .lang-switch a {
+  color: #dcd4e6;
+}
+
+:root[data-theme='3'] .age-lang-bar .lang-switch a[aria-current='true'] {
+  background: #e8b84b;
+  color: #0f0c17;
+}
+
+:root[data-theme='3'] .age-choice {
+  background: #e8b84b;
+  border-color: #e8b84b;
+  color: #0f0c17;
+}
+
+:root[data-theme='3'] .age-choice-secondary {
+  background: transparent;
+  color: #f5f0e8;
+  border-color: rgba(245, 240, 232, 0.45);
+}
+
+:root[data-theme='3'] .age-choice-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='3'] .section--soft {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  border: 1px solid #302744;
+}
+
+:root[data-theme='3'] .product-card,
+:root[data-theme='3'] .partner-card,
+:root[data-theme='3'] .form-panel,
+:root[data-theme='3'] .branch-card,
+:root[data-theme='3'] .catering-type,
+:root[data-theme='3'] .policy-block,
+:root[data-theme='3'] .principles li,
+:root[data-theme='3'] .pair-result__dish,
+:root[data-theme='3'] .pair-item,
+:root[data-theme='3'] .dish-tile {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border-color: #302744;
+}
+
+:root[data-theme='3'] .dish-tile--on {
+  border-color: #e8b84b;
+  background: rgba(232, 184, 75, 0.1);
+}
+
+:root[data-theme='3'] .dish-tile__name {
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .visual-slot,
+:root[data-theme='3'] .product-visual,
+:root[data-theme='3'] .map-panel {
+  background: #1b1528;
+  border-color: #3d3255;
+}
+
+:root[data-theme='3'] .visual-slot--sage,
+:root[data-theme='3'] .product-card:nth-child(2) .product-visual {
+  background: #142820;
+}
+
+:root[data-theme='3'] .visual-slot--clay,
+:root[data-theme='3'] .product-card:nth-child(3) .product-visual {
+  background: #281f15;
+}
+
+:root[data-theme='3'] .visual-caption {
+  background: rgba(15, 12, 23, 0.9);
+  color: #f5f0e8;
+  border-color: rgba(232, 184, 75, 0.45);
+}
+
+:root[data-theme='3'] .map-lines {
+  background: #14101f;
+  border-color: #4a3d66;
+}
+
+:root[data-theme='3'] .map-lines::before,
+:root[data-theme='3'] .map-lines::after {
+  background: #4a3d66;
+}
+
+:root[data-theme='3'] .map-marker {
+  border-color: #0f0c17;
+  background: #e8b84b;
+  box-shadow: 0 0 0 2px #e8b84b;
+}
+
+:root[data-theme='3'] .category-stamp {
+  background: #1e182d;
+  border-color: rgba(232, 184, 75, 0.45);
+  color: #e8b84b;
+}
+
+:root[data-theme='3'] .category-row--home:nth-child(2) .category-stamp {
+  background: #173326;
+  border-color: rgba(104, 196, 147, 0.45);
+  color: #68c493;
+}
+
+:root[data-theme='3'] .category-row--home:nth-child(3) .category-stamp,
+:root[data-theme='3'] .category-row--home:nth-child(4) .category-stamp {
+  background: #332813;
+  border-color: rgba(232, 184, 75, 0.45);
+  color: #e8b84b;
+}
+
+:root[data-theme='3'] .award-mark {
+  background: #1e182d;
+  border-color: #e8b84b;
+  color: #e8b84b;
+}
+
+:root[data-theme='3'] .partner-logo {
+  background: #14101f;
+  border-color: #4a3d66;
+  color: #bfb5cc;
+}
+
+:root[data-theme='3'] .age-status {
+  background: #173326;
+  border-left-color: #68c493;
+  color: #c7f2da;
+}
+
+:root[data-theme='3'] .chip {
+  background: #1b1629;
+  border-color: #4a3d66;
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .chip:hover {
+  border-color: #e8b84b;
+  background: #251e38;
+}
+
+:root[data-theme='3'] .chip[aria-pressed='true'] {
+  background: #e8b84b;
+  border-color: #e8b84b;
+  color: #0f0c17;
+}
+
+:root[data-theme='3'] .req-tag {
+  background: rgba(232, 184, 75, 0.14);
+  color: #f5ca66;
+  border-color: rgba(232, 184, 75, 0.45);
+}
+
+:root[data-theme='3'] .sample-label {
+  background: #251e38;
+  color: #bfb5cc;
+}
+
+:root[data-theme='3'] .sample-rows strong,
+:root[data-theme='3'] .company-info dd,
+:root[data-theme='3'] .product-specs dd,
+:root[data-theme='3'] .demo-inbox summary {
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .product-specs,
+:root[data-theme='3'] .demo-inbox__item,
+:root[data-theme='3'] .company-info {
+  background: #161222;
+  border-color: #302744;
+}
+
+:root[data-theme='3'] .product-cat-badge--soft,
+:root[data-theme='3'] .pair-badge--soft {
+  background: #173326;
+  color: #8ee0b4;
+}
+
+:root[data-theme='3'] .product-cat-badge--sato,
+:root[data-theme='3'] .pair-badge--sato,
+:root[data-theme='3'] .taste li {
+  background: #3d1d2f;
+  color: #f8b4cb;
+}
+
+:root[data-theme='3'] .product-cat-badge--merch {
+  background: #332813;
+  color: #f5ca66;
+}
+
+:root[data-theme='3'] .social-band {
+  background: #1b1629;
+  border-color: rgba(232, 184, 75, 0.32);
+}
+
+:root[data-theme='3'] .social-slot-btn {
+  background: #0f0c17;
+  border-color: #4a3d66;
+  color: #e8b84b;
+}
+
+:root[data-theme='3'] .contact-close {
+  background: linear-gradient(135deg, #241b36 0%, #33192b 100%);
+  border: 1px solid rgba(232, 184, 75, 0.42);
+}
+
+:root[data-theme='3'] .contact-close h2 {
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .contact-close p {
+  color: #d6cde0;
+}
+
+:root[data-theme='3'] .form-demo-warning {
+  background: #2b2112;
+  border-left-color: #e8b84b;
+  color: #f5e2b8;
+}
+
+:root[data-theme='3'] .field input,
+:root[data-theme='3'] .field textarea {
+  background: #0f0c17;
+  border-color: #4a3d66;
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .field input:hover,
+:root[data-theme='3'] .field textarea:hover {
+  background: #161122;
+}
+
+:root[data-theme='3'] .form-message[data-kind='error'] {
+  background: #3d1d2f;
+  color: #ffc5d8;
+}
+
+:root[data-theme='3'] .form-message[data-kind='success'] {
+  background: #173326;
+  color: #b7f0cf;
+}
+
+:root[data-theme='3'] .form-message[data-kind='pending'] {
+  background: #251e38;
+  color: #f5ca66;
+}
+
+:root[data-theme='3'] .warning {
+  background: #0b0812;
+  color: #f5f0e8;
+  border: 1px solid rgba(232, 184, 75, 0.38);
+  border-left: 4px solid #e8b84b;
+}
+
+:root[data-theme='3'] .warning__text {
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .warning__line {
+  color: #c2b8cf;
+}
+
+:root[data-theme='3'] .site-footer {
+  background: #09070f;
+  color: #f5f0e8;
+  border-top: 1px solid rgba(232, 184, 75, 0.25);
+}
+
+:root[data-theme='3'] .footer-title,
+:root[data-theme='3'] .footer-nav a,
+:root[data-theme='3'] .footer-legal-links a,
+:root[data-theme='3'] .footer-link-btn,
+:root[data-theme='3'] .ux-advice summary {
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .footer-pill {
+  color: #dcd4e6;
+}
+
+:root[data-theme='3'] .cookie-banner {
+  background: #191425;
+  border-top-color: #e8b84b;
+}
+
+:root[data-theme='3'] .cookie-banner__text h2,
+:root[data-theme='3'] .cookie-settings__body h2,
+:root[data-theme='3'] .cookie-list__item h3 {
+  color: #f5f0e8;
+}
+
+:root[data-theme='3'] .modal {
+  background: #191425;
+  color: #f5f0e8;
+  border: 1px solid #4a3d66;
+}
+
+:root[data-theme='3'] .pair-item__visual--soft {
+  background: #173326;
+}
+
+:root[data-theme='3'] .pair-item__visual--sato {
+  background: #2b233d;
+}
+
+:root[data-theme='3'] .pair-meter__dot {
+  background: #3d3255;
+}
+
+:root[data-theme='3'] .pair-meter__dot--on {
+  background: #e8b84b;
+}
+
+/* =========================================================================
+   THEME CHOOSER PORTAL PAGE (/)
+   ========================================================================= */
+.portal-page {
+  min-height: 100svh;
+  background: #f6f3eb;
+  color: #171c45;
+}
+
+.portal-hero {
+  background: #10164a;
+  color: #ffffff;
+  padding-block: clamp(36px, 6vw, 68px);
+}
+
+.portal-hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: var(--space-5);
+}
+
+.portal-hero h1 {
+  margin: 0;
+  font-family: 'Chonburi', 'Anuphan Variable', serif;
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.portal-hero p {
+  max-width: 66ch;
+  margin: var(--space-3) 0 0;
+  color: #c9cde6;
+  font-size: 18px;
+}
+
+.portal-hero .lang-switch {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(201, 205, 230, 0.4);
+}
+
+.portal-hero .lang-switch a {
+  color: #e8eaf5;
+}
+
+.portal-hero .lang-switch a[aria-current='true'] {
+  background: #f5b421;
+  color: #10164a;
+}
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding-block: clamp(36px, 5vw, 64px);
+}
+
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid #dcdeea;
+  background: #ffffff;
+  box-shadow: 0 12px 32px -18px rgba(16, 22, 74, 0.35);
+}
+
+.portal-card__preview {
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.portal-card__preview--1 {
+  background: radial-gradient(circle at 85% 20%, rgba(238, 77, 135, 0.35), transparent 50%), #1c2566;
+  color: #ffffff;
+}
+
+.portal-card__preview--2 {
+  background: #f4efe4;
+  color: #163327;
+  border-bottom: 3px double #b0a188;
+}
+
+.portal-card__preview--3 {
+  background: radial-gradient(circle at 50% 0%, rgba(232, 184, 75, 0.2), transparent 65%), #0f0c17;
+  color: #f5f0e8;
+}
+
+/* Mini wireframe layout preview inside each portal card so client sees UI differences at a glance! */
+.portal-wire {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.portal-card__preview--2 .portal-wire {
+  background: #fbf9f4;
+  border: 1px solid #c4b7a0;
+  border-radius: 2px;
+}
+
+.portal-wire__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.portal-wire__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.portal-wire__box {
+  height: 26px;
+  border-radius: 6px;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.portal-card__preview--2 .portal-wire__box {
+  border-radius: 2px;
+  border: 1px solid currentColor;
+  background: transparent;
+  opacity: 0.35;
+}
+
+.portal-wire__bento {
+  display: grid;
+  gap: 6px;
+}
+
+.portal-wire__wide {
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 184, 75, 0.45);
+  background: rgba(232, 184, 75, 0.12);
+}
+
+.portal-card__route {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.portal-card__preview--2 .portal-card__route {
+  background: #163327;
+  color: #fbf9f4;
+  border-radius: 2px;
+}
+
+.portal-card__sample-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.portal-card__preview--1 .portal-card__sample-title {
+  font-family: 'Chonburi', serif;
+  font-weight: 400;
+}
+
+.portal-card__preview--2 .portal-card__sample-title {
+  font-family: 'Trirong', serif;
+  font-weight: 600;
+}
+
+.portal-card__preview--3 .portal-card__sample-title {
+  font-family: 'Pridi', serif;
+  font-weight: 600;
+  color: #e8b84b;
+}
+
+.portal-swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.portal-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+}
+
+.portal-card__preview--2 .portal-swatch {
+  border-color: rgba(22, 51, 39, 0.35);
+}
+
+.portal-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+}
+
+.portal-card__body h2 {
+  margin: 0;
+  font-family: 'Chonburi', serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: #171c45;
+}
+
+.portal-card__tagline {
+  margin: 0;
+  font-weight: 700;
+  color: #c0215c;
+  font-size: 15px;
+}
+
+.portal-card__mood {
+  margin: 0;
+  font-size: 15px;
+  color: #4b5075;
+}
+
+.portal-card__ui-list {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+  font-size: 14px;
+  color: #3a4066;
+  display: grid;
+  gap: 4px;
+}
+
+.portal-card__fonts {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #4b5075;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f6f3eb;
+}
+
+.portal-card__actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 980px) {
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+}

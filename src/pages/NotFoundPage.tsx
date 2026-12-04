@@ -1,29 +1,29 @@
-import { KhitMotif } from '../components/Khit'
 import { Link, useLang } from '../lib/i18n'
 import { useTitle } from '../lib/useTitle'
 
 export default function NotFoundPage() {
   const { t } = useLang()
-  useTitle(t('ไม่พบหน้านี้', 'Page not found'))
+  useTitle(t('ไม่พบหน้าที่ต้องการ', 'Page not found'))
+
   return (
-    <section className="band restricted">
-      <div className="wrap restricted__inner">
-        <KhitMotif name="zigzag" size={56} color="var(--pink)" />
-        <h1>{t('ไม่พบหน้านี้', 'Page not found')}</h1>
-        <p className="lede">
-          {t(
-            'ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว ลองเริ่มจากหน้าแรกหรือดูผลิตภัณฑ์ทั้งหมด',
-            'The link may have a typo, or the page has moved. Try the home page, or see all our products.',
-          )}
-        </p>
-        <div className="btn-row">
-          <Link className="btn btn--primary" to="/">
-            {t('กลับหน้าแรก', 'Back to the home page')}
-          </Link>
-          <Link className="btn btn--ghost" to="/products">
-            {t('ดูผลิตภัณฑ์', 'See products')}
-          </Link>
-        </div>
+    <section className="view">
+      <div className="container">
+        <header className="page-intro">
+          <h1 className="view-heading" tabIndex={-1}>
+            {t('ไม่พบหน้าที่ต้องการ', 'Page not found')}
+          </h1>
+          <p className="lead">{t('หน้าที่คุณกำลังมองหาไม่มีอยู่ในเว็บไซต์ตัวอย่างนี้', 'The page you are looking for does not exist in this prototype.')}</p>
+        </header>
+        <section className="section">
+          <div className="actions">
+            <Link className="button" to="/home/">
+              {t('กลับหน้าแรก', 'Back to home')}
+            </Link>
+            <Link className="text-link" to="/contact/">
+              {t('ติดต่อเรา', 'Contact us')}
+            </Link>
+          </div>
+        </section>
       </div>
     </section>
   )

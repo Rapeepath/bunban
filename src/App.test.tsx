@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { describe, expect, it, beforeEach } from 'vitest'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { AppProviders, AppRoutes } from './App'
@@ -15,193 +15,159 @@ function renderAt(path: string, audience?: Audience | null) {
   )
 }
 
-const thisYearBE = new Date().getFullYear() + 543
+beforeEach(() => {
+  localStorage.clear()
+  sessionStorage.clear()
+  document.documentElement.dataset.theme = '1'
+})
 
-describe('age check', () => {
-  it('asks for the birth year first and lets an adult see the sato', async () => {
+describe('multi-theme portal and /1 /2 /3 routing', () => {
+  it('renders the 3-theme chooser portal at / with links to /1/, /2/, and /3/', () => {
     renderAt('/', null)
-    const dialog = screen.getByRole('dialog', { name: 'สบายดีบ่' })
-    await userEvent.selectOptions(within(dialog).getByLabelText('ปีเกิด (พ.ศ.)'), String(thisYearBE - 30))
-    await userEvent.click(within(dialog).getByRole('button', { name: 'เข้าเว็บ' }))
-    expect(screen.queryByRole('dialog', { name: 'สบายดีบ่' })).not.toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'สาโท' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('เลือกชมเว็บไซต์ตัวอย่าง 3 แนวทาง')
+    expect(screen.getByRole('link', { name: 'เปิดธีม /1' })).toHaveAttribute('href', '/1/')
+    expect(screen.getByRole('link', { name: 'เปิดธีม /2' })).toHaveAttribute('href', '/2/')
+    expect(screen.getByRole('link', { name: 'เปิดธีม /3' })).toHaveAttribute('href', '/3/')
+  })
+
+  it('sets data-theme=1, 2, 3 and keeps navigation scoped inside the active theme', async () => {
+    renderAt('/2/story/', 'adult')
+    expect(document.documentElement.dataset.theme).toBe('2')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('เรื่องราวของเรา')
+    await userEvent.click(screen.getByRole('button', { name: 'เปิดเมนูหลัก' }))
+    const nav = screen.getByRole('navigation', { name: 'เมนูหลัก' })
+    expect(within(nav).getByRole('link', { name: 'จับคู่เครื่องดื่ม' })).toHaveAttribute('href', '/2/pairing/')
+
+    const switcher = screen.getByRole('navigation', { name: 'สลับธีมตัวอย่าง' })
+    expect(within(switcher).getByRole('link', { name: '/3' })).toHaveAttribute('href', '/3/story/')
+    await userEvent.click(within(switcher).getByRole('link', { name: '/3' }))
+    expect(document.documentElement.dataset.theme).toBe('3')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('เรื่องราวของเรา')
+  })
+
+  it('redirects legacy unprefixed paths like /story/ to /1/story/', () => {
+    renderAt('/story/', 'adult')
+    expect(document.documentElement.dataset.theme).toBe('1')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('เรื่องราวของเรา')
+  })
+})
+
+describe('age gate and redirect flow across themes', () => {
+  it('shows the standalone age gate at /1/ without header or footer', () => {
+    renderAt('/1/', null)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('ก่อนเข้าชมเว็บไซต์')
+    expect(screen.getByRole('button', { name: 'อายุ 20 ปีขึ้นไป' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'อายุต่ำกว่า 20 ปี' })).toBeInTheDocument()
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument()
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()
+  })
+
+  it('redirects unverified visitors from /3/story/ to /3/ and returns them to /3/story/ after confirming age', async () => {
+    renderAt('/3/story/', null)
+    expect(document.documentElement.dataset.theme).toBe('3')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('ก่อนเข้าชมเว็บไซต์')
+    await userEvent.click(screen.getByRole('button', { name: 'อายุ 20 ปีขึ้นไป' }))
+    expect(document.documentElement.dataset.theme).toBe('3')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('เรื่องราวของเรา')
     expect(JSON.parse(localStorage.getItem('waanjai.age')!).status).toBe('adult')
   })
 
-  it('asks for day and month only for someone turning 20 this year', async () => {
-    renderAt('/', null)
-    await userEvent.selectOptions(screen.getByLabelText('ปีเกิด (พ.ศ.)'), String(thisYearBE - 20))
-    expect(screen.getByLabelText('วันที่')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'เข้าเว็บ' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('ขอวันและเดือนเกิดด้วย')
+  it('routes under-20 visitors on /2/ to /2/home/ and hides alcoholic category', async () => {
+    renderAt('/2/', null)
+    await userEvent.click(screen.getByRole('button', { name: 'อายุต่ำกว่า 20 ปี' }))
+    expect(document.documentElement.dataset.theme).toBe('2')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('บ้านหวานใจ ในแบบที่อยากเล่า')
+    expect(screen.queryByText('สาโทมีแอลกอฮอล์')).not.toBeInTheDocument()
+    expect(screen.getByText('ชุดหมักสาโท')).toBeInTheDocument()
   })
 
-  it('a minor gets Thung Hom and merch, never the sato tab', async () => {
-    renderAt('/', null)
-    await userEvent.selectOptions(screen.getByLabelText('ปีเกิด (พ.ศ.)'), String(thisYearBE - 15))
-    await userEvent.click(screen.getByRole('button', { name: 'เข้าเว็บ' }))
-    expect(screen.queryByRole('tab', { name: 'สาโท' })).not.toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'ทุ่งหอม' })).toHaveAttribute('aria-selected', 'true')
-  })
-})
-
-describe('minors on sato pages', () => {
-  it('a sato product page shows the age notice instead', () => {
-    renderAt('/products/sato-rd6', 'minor')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('หน้านี้สำหรับผู้มีอายุ 20 ปีขึ้นไป')
-    expect(screen.queryByText('8% โดยปริมาตร')).not.toBeInTheDocument()
-  })
-
-  it('a non-alcoholic product page works and can be shared', () => {
-    renderAt('/products/mak-mao-soda', 'minor')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('หมากเม่าโซดา')
-    expect(screen.getByText('แชร์ให้เสี่ยว')).toBeInTheDocument()
-  })
-})
-
-describe('sato product page for adults', () => {
-  it('shows the statutory warning, the woven signature instead of a bottle, and no share or price', () => {
-    renderAt('/products/sato-rd6', 'adult')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('สาโทข้าวเหนียว กข6')
+  it('shows all 4 categories, individual product slots, and K2 warning on /1/products/ for adult and filters for minor', () => {
+    const { unmount } = renderAt('/1/products/', 'adult')
+    expect(screen.getByText('แสดงครบทั้งสี่หมวดสำหรับอายุ 20 ปีขึ้นไป')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'สาโทมีแอลกอฮอล์' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'ชุดหมักสาโท' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'สินค้าวัฒนธรรมอีสาน' })).toBeInTheDocument()
     expect(screen.getAllByLabelText('คำเตือน').length).toBeGreaterThan(0)
-    expect(screen.getByRole('img', { name: 'ลายประจำตัวของสาโทข้าวเหนียว กข6' })).toBeInTheDocument()
-    expect(screen.queryByText('แชร์ให้เสี่ยว')).not.toBeInTheDocument()
-    expect(screen.queryByText(/บาท/)).not.toBeInTheDocument()
+    unmount()
+
+    renderAt('/1/products/', 'minor')
+    expect(screen.getByText('แสดงเฉพาะหมวดไม่มีแอลกอฮอล์ ชุดหมัก และสินค้าวัฒนธรรม')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'สาโทมีแอลกอฮอล์' })).not.toBeInTheDocument()
   })
 })
 
-describe('cookie consent', () => {
-  it('shows after the age check, rejects with one click and logs the choice', async () => {
-    renderAt('/', 'adult')
-    const banner = screen.getByRole('region', { name: 'คุกกี้บนเว็บนี้' })
+describe('Excel client-handover pages and interactions', () => {
+  it('renders /1/branches/ with outlet type filter (E1) and pending Google Maps buttons (E2)', async () => {
+    renderAt('/1/branches/', 'adult')
+    expect(screen.getAllByRole('button', { name: /เปิดแผนที่ Google Maps/ })).toHaveLength(3)
+    await userEvent.click(screen.getByRole('button', { name: 'โรงแรม' }))
+    expect(screen.getAllByRole('button', { name: /เปิดแผนที่ Google Maps/ })).toHaveLength(1)
+  })
+
+  it('renders /2/news/ and opens /2/news/sample-3/ full article template (G1)', async () => {
+    renderAt('/2/news/', 'adult')
+    await userEvent.click(screen.getByRole('button', { name: 'โหลดบทความเพิ่ม' }))
+    expect(screen.getByRole('status')).toHaveTextContent('ยังไม่มีบทความจริงให้โหลดเพิ่ม ข้อมูลบทความรอการยืนยัน')
+
+    const links = screen.getAllByRole('link', { name: 'อ่านเนื้อหาเต็ม (ตัวอย่าง)' })
+    await userEvent.click(links[0])
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('หัวข้อบทความตัวอย่าง 3')
+  })
+
+  it('renders /3/privacy/ and PDPA cookie banner (I2/I3)', async () => {
+    renderAt('/3/privacy/', 'adult')
+    expect(document.documentElement.dataset.theme).toBe('3')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('นโยบายความเป็นส่วนตัวและคุกกี้')
+    const banner = screen.getByRole('region', { name: /คุกกี้และข้อมูลส่วนบุคคล/ })
     await userEvent.click(within(banner).getByRole('button', { name: 'ปฏิเสธที่ไม่จำเป็น' }))
-    expect(screen.queryByRole('region', { name: 'คุกกี้บนเว็บนี้' })).not.toBeInTheDocument()
-    const stored = JSON.parse(localStorage.getItem('waanjai.consent')!)
-    expect(stored.choices).toEqual({ analytics: false, marketing: false, external: false })
-    expect(JSON.parse(localStorage.getItem('waanjai.consent-log')!)).toHaveLength(1)
+    expect(screen.queryByRole('region', { name: /คุกกี้และข้อมูลส่วนบุคคล/ })).not.toBeInTheDocument()
   })
 
-  it('keeps the map off until external content is allowed', () => {
-    renderAt('/contact', 'adult')
-    expect(screen.queryByTitle(/แผนที่/)).not.toBeInTheDocument()
-    expect(screen.getByText(/จะแสดงเมื่อคุณอนุญาตเนื้อหาจากภายนอก/)).toBeInTheDocument()
-  })
-})
-
-describe('forms', () => {
-  it('the contact form needs the required fields and the privacy acknowledgement', async () => {
-    renderAt('/contact', 'adult')
-    await userEvent.click(screen.getByRole('button', { name: 'ส่งข้อความ' }))
-    expect(screen.getByText('กรอกชื่อ')).toBeInTheDocument()
-    await userEvent.type(screen.getByLabelText(/^ชื่อ/), 'ทดสอบ')
-    await userEvent.type(screen.getByLabelText(/^อีเมล/), 'test@example.com')
-    await userEvent.selectOptions(screen.getByLabelText(/^หัวข้อ/), 'สอบถามสินค้า')
-    await userEvent.type(screen.getByLabelText(/^ข้อความ/), 'สวัสดี')
-    await userEvent.click(screen.getByRole('button', { name: 'ส่งข้อความ' }))
-    expect(screen.getByText('ติ๊กรับทราบประกาศความเป็นส่วนตัวก่อนส่ง')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('checkbox', { name: /ประกาศความเป็นส่วนตัว/ }))
-    await userEvent.click(screen.getByRole('button', { name: 'ส่งข้อความ' }))
-    expect(screen.getByRole('status')).toHaveTextContent('ส่งข้อความแล้ว')
-    const inbox = JSON.parse(localStorage.getItem('waanjai.inbox')!)
-    expect(inbox[0].marketingOptIn).toBe(false)
-  })
-})
-
-describe('Thai and English (UC03)', () => {
-  it('serves English under /en with an English menu, and links back to the same Thai page', () => {
-    renderAt('/en/contact', 'adult')
+  it('supports bilingual English routes inside any theme (/2/en/story/) (J1)', () => {
+    renderAt('/2/en/story/', 'adult')
+    expect(document.documentElement.dataset.theme).toBe('2')
     expect(document.documentElement.lang).toBe('en')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Contact us')
-    const menu = screen.getAllByRole('navigation', { name: 'Main menu' })[0]
-    expect(within(menu).getByRole('link', { name: 'Where to buy' })).toHaveAttribute('href', '/en/locations')
-    const langs = screen.getByRole('group', { name: 'Language' })
-    expect(within(langs).getByRole('link', { name: 'ไทย' })).toHaveAttribute('href', '/contact')
-    expect(within(langs).getByRole('link', { name: 'EN' })).toHaveAttribute('aria-current', 'true')
-  })
-
-  it('shows English product text with the Thai statutory warning kept in Thai', () => {
-    renderAt('/en/products/sato-rd6', 'adult')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sato RD6')
-    const warning = screen.getAllByLabelText('Warning')[0]
-    expect(warning).toHaveTextContent('สุรา')
-    expect(warning).toHaveTextContent(/Alcohol can cause/)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Our story')
+    const langGroup = screen.getByRole('group', { name: 'Language' })
+    expect(within(langGroup).getByRole('link', { name: 'EN' })).toHaveAttribute('aria-current', 'true')
+    expect(within(langGroup).getByRole('link', { name: 'ไทย' })).toHaveAttribute('href', '/2/story/')
   })
 })
 
-describe('branches and where to buy (UC06, UC08)', () => {
-  it('lists branches, points of sale and online shops, and never shows the sato to minors', () => {
-    renderAt('/locations', 'minor')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('สาขาและจุดจำหน่าย')
-    expect(screen.getByRole('heading', { name: 'สาขาถนนศรีจันทร์' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'สาโท' })).not.toBeInTheDocument()
-    expect(screen.queryByText(/ขายเครื่องดื่มแอลกอฮอล์/)).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Shopee/ })).toBeInTheDocument()
-  })
+describe('contact form validation and demo submission (I1/I2/A2/A3)', () => {
+  it('validates fields and saves local demo submissions on /1/contact/', async () => {
+    renderAt('/1/contact/', 'adult')
+    expect(screen.getByText('เวลาทำการ [A2]')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'บันทึกข้อมูลตัวอย่าง' }))
+    expect(screen.getByText('กรุณากรอกชื่อ')).toBeInTheDocument()
 
-  it('filters points of sale by product from the address, and counts shop clicks', async () => {
-    renderAt('/locations?kind=sato', 'adult')
-    expect(screen.getByRole('button', { name: 'สาโท' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.queryByRole('heading', { name: /ร้านลาบหน้าตลาด/ })).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /ร้านอาหารอีสานริมบึง/ })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('link', { name: /Shopee/ }))
-    const clicks = JSON.parse(localStorage.getItem('waanjai.clicks')!)
-    expect(clicks).toMatchObject([{ kind: 'buy', id: 'shopee', from: '/locations' }])
+    await userEvent.type(screen.getByLabelText('ชื่อ (จำเป็น)'), 'ทดสอบ ระบบ')
+    await userEvent.type(screen.getByLabelText('อีเมล (จำเป็น)'), 'test@example.com')
+    await userEvent.type(screen.getByLabelText('เบอร์โทรศัพท์ (ไม่บังคับ)'), '0812345678')
+    await userEvent.type(screen.getByLabelText('ข้อความ (จำเป็น)'), 'ข้อความทดสอบระบบความยาวเกินสิบตัวอักษร')
+    await userEvent.click(screen.getByRole('button', { name: 'บันทึกข้อมูลตัวอย่าง' }))
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent('บันทึกข้อมูลตัวอย่างในเครื่องเรียบร้อยแล้ว ไม่มีการส่งอีเมล')
+    })
   })
 })
 
-describe('partners (UC09)', () => {
-  it('links out to each partner and counts the click', async () => {
-    renderAt('/partners', 'adult')
-    const links = screen.getAllByRole('link', { name: /ไปที่เว็บไซต์/ })
-    expect(links[0]).toHaveAttribute('href', 'https://example.com/?partner=sample-kkn')
-    expect(links[0]).toHaveAttribute('target', '_blank')
-    await userEvent.click(links[0])
-    await userEvent.click(links[0])
-    const clicks = JSON.parse(localStorage.getItem('waanjai.clicks')!)
-    expect(clicks).toHaveLength(2)
-    expect(clicks[0]).toMatchObject({ kind: 'partner', id: 'sample-kkn', from: '/partners' })
-  })
-})
+describe('drink pairing feature across themes (/1/pairing/, /3/en/pairing/)', () => {
+  it('matches dishes in Thai & English for adults, and hides sato for minors', async () => {
+    const { unmount } = renderAt('/1/pairing/', 'adult')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('จับคู่เครื่องดื่ม')
+    await userEvent.click(screen.getByRole('radio', { name: 'ไก่ย่าง' }))
+    expect(screen.getByText('ตะไคร้ใบเตยโซดา')).toBeInTheDocument()
+    unmount()
 
-describe('back office (UC13, UC14)', () => {
-  it('asks for a PIN, then shows contacts and partner clicks to the web team', async () => {
-    localStorage.setItem(
-      'waanjai.inbox',
-      JSON.stringify([{ id: 'contact-abc1', kind: 'contact', at: new Date().toISOString(), fields: { name: 'ทดสอบ หลังบ้าน', email: 't@example.com', topic: 'สอบถามสินค้า', message: 'สวัสดี' }, marketingOptIn: false }]),
-    )
-    localStorage.setItem(
-      'waanjai.clicks',
-      JSON.stringify([
-        { kind: 'partner', id: 'sample-bkk', at: new Date().toISOString(), from: '/partners' },
-        { kind: 'partner', id: 'sample-bkk', at: new Date().toISOString(), from: '/en/partners' },
-      ]),
-    )
-    renderAt('/admin')
-    expect(await screen.findByRole('heading', { name: 'เข้าสู่หลังบ้าน' })).toBeInTheDocument()
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument() // no age gate in the back office
-    await userEvent.type(screen.getByLabelText('PIN'), '9999')
-    await userEvent.click(screen.getByRole('button', { name: 'เข้าสู่ระบบ' }))
-    expect(screen.getByRole('alert')).toHaveTextContent('PIN ไม่ถูกต้อง')
-    await userEvent.clear(screen.getByLabelText('PIN'))
-    await userEvent.type(screen.getByLabelText('PIN'), '1111')
-    await userEvent.click(screen.getByRole('button', { name: 'เข้าสู่ระบบ' }))
+    const { unmount: u2 } = renderAt('/3/en/pairing/', 'adult')
+    expect(document.documentElement.dataset.theme).toBe('3')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Drink pairing')
+    expect(screen.getByRole('heading', { name: 'Sato' })).toBeInTheDocument()
+    u2()
 
-    const table = screen.getByRole('table', { name: /ผู้ติดต่อ/ })
-    expect(within(table).getByText('ทดสอบ หลังบ้าน')).toBeInTheDocument()
-    await userEvent.click(within(table).getByRole('checkbox', { name: 'ตอบแล้ว' }))
-    expect(JSON.parse(localStorage.getItem('waanjai.inbox')!)[0].handled).toBe(true)
-
-    await userEvent.click(screen.getByRole('link', { name: 'คลิกพาร์ทเนอร์' }))
-    const partners = screen.getByRole('table', { name: 'พาร์ทเนอร์' })
-    const row = within(partners).getByRole('row', { name: /เสี่ยวดิสทริบิวชั่น/ })
-    expect(within(row).getAllByRole('cell')[0]).toHaveTextContent('2')
-  })
-
-  it('gives the company admin a read-only view and shows product management as phase 2', async () => {
-    sessionStorage.setItem('waanjai.admin', 'admin')
-    renderAt('/admin/content')
-    expect(await screen.findByRole('heading', { name: 'จัดการสินค้าเอง' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'เพิ่มสินค้า (เฟส 2)' })).toBeDisabled()
-    expect(screen.queryByRole('button', { name: 'เติมข้อมูลตัวอย่าง' })).not.toBeInTheDocument()
+    renderAt('/2/pairing/', 'minor')
+    const main = screen.getByRole('main')
+    expect(within(main).queryByRole('heading', { name: 'สาโท' })).not.toBeInTheDocument()
   })
 })

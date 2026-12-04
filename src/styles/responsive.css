@@ -1,0 +1,582 @@
+/* =========================================================================
+   DEDICATED MOBILE (<= 640px) & IPAD / TABLET (641px–1319px) UI SYSTEM
+   Loaded after site.css & themes.css so device-tailored UI rules always win cleanly.
+   ========================================================================= */
+
+/* Mobile Quick-Nav Dock (hidden on desktop & tablet; shown only on phones <= 640px) */
+.mobile-dock {
+  display: none;
+}
+
+html.typing .mobile-dock {
+  display: none !important;
+}
+
+/* =========================================================================
+   1. IPAD / TABLET UI (641px – 1319px)
+   Optimised for iPad Portrait (768x1024 / 820x1180) and iPad Landscape (1024x768)
+   ========================================================================= */
+@media (min-width: 641px) and (max-width: 1319px) {
+  /* Spacious 2-col / 3-col Tablet Mega-Drawer instead of a tall 10-row list */
+  .primary-nav[data-open='true'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    padding: 20px 24px;
+  }
+
+  .primary-nav a {
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  :root[data-theme='1'] .primary-nav[data-open='true'] {
+    border-radius: 0 0 24px 24px;
+    background: var(--white);
+  }
+
+  :root[data-theme='1'] .primary-nav a {
+    border-radius: 14px;
+    background: var(--indigo-50);
+    border-color: transparent;
+  }
+
+  :root[data-theme='2'] .primary-nav[data-open='true'] {
+    background: #fbf9f4;
+    border-top: 2px solid #163327;
+    border-bottom: 3px double #b0a188;
+    border-radius: 0;
+  }
+
+  :root[data-theme='2'] .primary-nav a {
+    border-radius: 2px;
+    border-color: #d3c8b4;
+  }
+
+  :root[data-theme='3'] .primary-nav[data-open='true'] {
+    background: rgba(15, 12, 23, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-color: rgba(232, 184, 75, 0.3);
+    border-radius: 0 0 18px 18px;
+  }
+
+  :root[data-theme='3'] .primary-nav a {
+    border-radius: 8px;
+    border: 1px solid #302744;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  /* Theme 2 iPad: Editorial 2-column split Page Intro & Hero starting at 768px */
+  @media (min-width: 768px) {
+    :root[data-theme='2'] .page-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: end;
+      gap: 12px 28px;
+    }
+    :root[data-theme='2'] .page-intro .crumbs,
+    :root[data-theme='2'] .page-intro .card-meta {
+      grid-column: 1 / -1;
+    }
+    :root[data-theme='2'] .page-intro .lead {
+      margin-top: 0;
+    }
+    :root[data-theme='2'] .home-hero {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+    }
+  }
+
+  /* Theme 3 iPad: Centered 16:9 Gallery Hero + Featured-First Bento Grid from 768px */
+  :root[data-theme='3'] .home-hero {
+    grid-template-columns: 1fr;
+    padding-block: 44px 52px;
+  }
+
+  :root[data-theme='3'] .home-hero .visual-slot--hero {
+    aspect-ratio: 16 / 9;
+    min-height: 280px;
+  }
+
+  @media (min-width: 768px) {
+    :root[data-theme='3'] .article-grid > :first-child,
+    :root[data-theme='3'] .portfolio-grid > :first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 24px;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(232, 184, 75, 0.28);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+    }
+    :root[data-theme='3'] .article-grid > :first-child .visual-slot,
+    :root[data-theme='3'] .portfolio-grid > :first-child .visual-slot {
+      grid-row: 1 / span 5;
+      margin-bottom: 0;
+    }
+    :root[data-theme='3'] .grid-3 > :first-child {
+      grid-column: 1 / -1;
+    }
+    :root[data-theme='3'] .grid-3 > *:last-child:nth-child(odd),
+    :root[data-theme='3'] .article-card:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+  }
+
+  /* iPad Steps & Catering Grid Balance */
+  .step-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .catering-types--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catering-types--3 > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1319px) {
+  /* iPad Landscape: 3-column mega drawer */
+  .primary-nav[data-open='true'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* iPad Portrait (641px–899px): Clean full-width contact form + 2-column company info DL */
+@media (min-width: 641px) and (max-width: 899px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .company-info dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+  .step-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .step-list > :last-child {
+    grid-column: 1 / -1;
+  }
+  .home-story,
+  .story-feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* iPad Portal (/): 2-column grid with featured horizontal 3rd card at 700px–1120px */
+@media (min-width: 700px) and (max-width: 1120px) {
+  .portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .portal-card:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+  .portal-card:last-child .portal-card__preview {
+    align-content: center;
+  }
+}
+
+/* =========================================================================
+   2. MOBILE UI (<= 640px) — Tailored per Theme (375px–430px iPhone/Android)
+   ========================================================================= */
+@media (max-width: 640px) {
+  /* Compact Top Demo Bar + Touchable Theme Switcher */
+  .demo-bar {
+    padding: 8px 14px;
+  }
+  .demo-bar__inner {
+    gap: 6px;
+  }
+  .demo-bar__text {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .theme-switcher a {
+    min-height: 34px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  /* Compact Single-Row Mobile Header (ensures Brand + ไทย/EN + เมนู+ all fit cleanly at 360px–430px) */
+  .head-row {
+    min-height: 58px;
+    padding-block: 6px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .brand > span:last-child {
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-name {
+    font-size: 17px;
+  }
+  .brand-note {
+    display: none;
+  }
+  .head-tools {
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .lang-switch {
+    padding: 2px;
+  }
+  .lang-switch a {
+    min-width: 32px;
+    min-height: 30px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .menu-toggle {
+    min-height: 38px;
+    min-width: 44px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  /* 2-Column Compact Mobile Drawer so all 10 routes fit in 1 screen without scrolling */
+  .primary-nav[data-open='true'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 16px 18px;
+  }
+  .primary-nav a {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+
+  :root[data-theme='1'] .primary-nav[data-open='true'] {
+    border-radius: 0 0 22px 22px;
+    background: var(--white);
+  }
+  :root[data-theme='1'] .primary-nav a {
+    border-radius: 12px;
+    background: var(--indigo-50);
+    border-color: transparent;
+  }
+  :root[data-theme='2'] .primary-nav[data-open='true'] {
+    border-radius: 0;
+    background: #fbf9f4;
+    border-bottom: 3px double #b0a188;
+  }
+  :root[data-theme='2'] .primary-nav a {
+    border-radius: 2px;
+    background: #f4efe4;
+    border-color: #d3c8b4;
+  }
+  :root[data-theme='3'] .primary-nav[data-open='true'] {
+    border-radius: 0 0 18px 18px;
+    background: rgba(15, 12, 23, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-color: rgba(232, 184, 75, 0.35);
+  }
+  :root[data-theme='3'] .primary-nav a {
+    border-radius: 8px;
+    border: 1px solid #302744;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Horizontal Swipeable Filter Chips on Phones */
+  .chips {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
+  /* Full-Width Thumb-Friendly Primary CTAs on Phones */
+  .home-hero .actions,
+  .contact-close .actions,
+  .form-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .home-hero .actions .button,
+  .contact-close .button,
+  .partner-cta .button,
+  .form-actions .button {
+    width: 100%;
+  }
+  .home-hero .actions .text-link {
+    justify-content: center;
+  }
+
+  /* Theme 1 Mobile: Vibrant Compact Indigo Stage & Banners */
+  :root[data-theme='1'] .home-hero {
+    margin-top: 16px;
+    padding: 24px 18px;
+    border-radius: 20px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  :root[data-theme='1'] .page-intro {
+    margin-top: 16px;
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+  :root[data-theme='1'] .step-item {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  /* Theme 2 Mobile: Clean Single-Column Craft Editorial + Compact Certificate Gate */
+  :root[data-theme='2'] .home-hero {
+    grid-template-columns: 1fr;
+    padding-block: 24px 32px;
+    gap: 20px;
+  }
+  :root[data-theme='2'] .home-hero-copy {
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: 0;
+    border-top: 3px solid #c49238;
+  }
+  :root[data-theme='2'] .home-hero .visual-slot--hero {
+    min-height: 210px;
+    aspect-ratio: 4 / 3;
+    padding: 10px;
+  }
+  :root[data-theme='2'] .page-intro {
+    display: block;
+    padding-block: 28px 24px;
+  }
+  :root[data-theme='2'] .age-card {
+    padding: 24px 18px;
+    outline-width: 3px;
+  }
+
+  /* Theme 3 Mobile: Compact Cinematic Dark Hero + Vertical Left-Rail Gold Timeline Steps */
+  :root[data-theme='3'] .home-hero {
+    padding-block: 32px 36px;
+    gap: 24px;
+  }
+  :root[data-theme='3'] .home-hero .view-heading {
+    font-size: clamp(32px, 8.5vw, 42px);
+  }
+  :root[data-theme='3'] .home-hero .visual-slot--hero {
+    aspect-ratio: 16 / 10;
+    min-height: 200px;
+    border-radius: 14px;
+  }
+  :root[data-theme='3'] .page-intro {
+    padding-block: 32px 28px;
+  }
+  :root[data-theme='3'] .step-list {
+    gap: 0;
+    padding-left: 16px;
+  }
+  :root[data-theme='3'] .step-item {
+    border-top: 0;
+    border-left: 1.5px solid rgba(232, 184, 75, 0.35);
+    padding: 0 0 24px 24px;
+  }
+  :root[data-theme='3'] .step-item:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0;
+  }
+  :root[data-theme='3'] .step-item::before {
+    position: absolute;
+    left: -17px;
+    top: 0;
+    margin: 0;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  :root[data-theme='3'] .age-seal {
+    width: 140px;
+    height: 140px;
+  }
+  :root[data-theme='3'] .age-seal b {
+    font-size: 22px;
+  }
+
+  /* Mobile Pairing UI: Tighter 2-col dishes & compact horizontal matched drink rows */
+  .dish-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .pair-item {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+    align-items: start;
+  }
+  .pair-item__visual {
+    width: 72px;
+    height: 88px;
+  }
+  .pair-item__name {
+    font-size: 18px;
+  }
+
+  /* Mobile Portal (/) */
+  .portal-hero {
+    padding-block: 28px 36px;
+  }
+  .portal-hero p {
+    font-size: 15px;
+  }
+  .portal-grid {
+    gap: 20px;
+    padding-block: 24px 40px;
+  }
+  .portal-card__actions .button {
+    flex: 1 1 auto;
+  }
+
+  /* =========================================================================
+     MOBILE BOTTOM QUICK-NAV DOCK (Distinct design per Theme 1 / 2 / 3)
+     ========================================================================= */
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    z-index: 250;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .mobile-dock__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 58px;
+    padding: 6px 2px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .mobile-dock__icon {
+    display: grid;
+    place-items: center;
+  }
+
+  /* Theme 1: Floating Deep Indigo Pill Dock with Turmeric Active State */
+  :root[data-theme='1'] .mobile-dock {
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: var(--indigo-950);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 32px -10px rgba(16, 22, 74, 0.65);
+  }
+  :root[data-theme='1'] .mobile-dock__item {
+    color: var(--indigo-200);
+    border-radius: 999px;
+    min-height: 50px;
+  }
+  :root[data-theme='1'] .mobile-dock__item[aria-current='page'] {
+    background: var(--turmeric);
+    color: var(--indigo-950);
+    font-weight: 700;
+  }
+
+  /* Theme 2: Full-Width Architectural Ivory Bar with Forest Top Rule */
+  :root[data-theme='2'] .mobile-dock {
+    background: #fbf9f4;
+    border-top: 2px solid #163327;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 16px -8px rgba(22, 51, 39, 0.2);
+  }
+  :root[data-theme='2'] .mobile-dock__item {
+    color: #574f46;
+    border-top: 3px solid transparent;
+    margin-top: -2px;
+  }
+  :root[data-theme='2'] .mobile-dock__item[aria-current='page'] {
+    color: #163327;
+    border-top-color: #84371d;
+    background: #f4efe4;
+    font-weight: 700;
+  }
+
+  /* Theme 3: Floating Frosted Dark-Glass Dock with Luminous Gold Active State */
+  :root[data-theme='3'] .mobile-dock {
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 4px 6px;
+    border-radius: 16px;
+    background: rgba(15, 12, 23, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(232, 184, 75, 0.35);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.85);
+  }
+  :root[data-theme='3'] .mobile-dock__item {
+    color: #bfb5cc;
+    border-radius: 12px;
+    min-height: 52px;
+  }
+  :root[data-theme='3'] .mobile-dock__item[aria-current='page'] {
+    color: #e8b84b;
+    background: rgba(232, 184, 75, 0.14);
+    font-weight: 700;
+  }
+
+  /* Reserve space at bottom of footer & lift cookie banner above the mobile dock */
+  .site-footer__inner {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+
+  .cookie-banner {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    left: 10px;
+    right: 10px;
+    border-radius: var(--r-panel);
+    border: 1.5px solid var(--line-strong);
+    border-top: 3px solid var(--indigo);
+  }
+  .cookie-banner__actions {
+    width: 100%;
+  }
+  .cookie-banner__actions .button {
+    flex: 1 1 auto;
+  }
+}

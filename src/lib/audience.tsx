@@ -2,8 +2,9 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import type { Audience } from './types'
 
 const KEY = 'waanjai.age'
-/** Ask again after this many days, so a shared device doesn't keep someone else's answer forever */
-const TTL_DAYS = 30
+const DEST_KEY = 'waanjai.age_destination'
+/** 14 days, matching the reference site's 14-day session cookie */
+const TTL_DAYS = 14
 export const LEGAL_AGE = 20
 
 interface Stored {
@@ -25,10 +26,27 @@ function read(): Audience | null {
   }
 }
 
-/**
- * Whole years between a birth date and today. Month is 1–12. Thai law counts 20 ปีบริบูรณ์, so the
- * birthday itself has to have passed.
- */
+const AGE_ROOT_RE = /^(\/[123])?(\/en)?\/?$/
+
+export function saveAgeDestination(path: string) {
+  try {
+    if (path && !AGE_ROOT_RE.test(path)) sessionStorage.setItem(DEST_KEY, path)
+  } catch {
+    /* ignore */
+  }
+}
+
+export function consumeAgeDestination(fallback = '/1/home/'): string {
+  try {
+    const dest = sessionStorage.getItem(DEST_KEY)
+    sessionStorage.removeItem(DEST_KEY)
+    return dest && !AGE_ROOT_RE.test(dest) ? dest : fallback
+  } catch {
+    return fallback
+  }
+}
+
+/** Whole years between a birth date and today. Month is 1–12. */
 export function ageOn(birth: { year: number; month: number; day: number }, today = new Date()): number {
   let age = today.getFullYear() - birth.year
   const m = today.getMonth() + 1
@@ -36,7 +54,7 @@ export function ageOn(birth: { year: number; month: number; day: number }, today
   return age
 }
 
-/** Visitors type a Buddhist-era year, as Thai forms do; accept a Gregorian one too */
+/** Accept a Buddhist-era year or Gregorian year */
 export function toGregorian(year: number): number {
   return year > 2400 ? year - 543 : year
 }
@@ -45,7 +63,6 @@ interface AudienceValue {
   audience: Audience | null
   isAdult: boolean
   setAudience: (a: Audience) => void
-  /** forget the answer and ask again */
   reset: () => void
 }
 
@@ -57,10 +74,9 @@ export function AudienceProvider({ children, initial }: { children: ReactNode; i
   const setAudience = useCallback((a: Audience) => {
     setState(a)
     try {
-      // Only the outcome is kept, never the birth date (PDPA: collect no more than needed)
       localStorage.setItem(KEY, JSON.stringify({ status: a, at: new Date().toISOString() } satisfies Stored))
     } catch {
-      /* private mode: the answer lasts for this visit */
+      /* private mode: lasts for this visit */
     }
   }, [])
 

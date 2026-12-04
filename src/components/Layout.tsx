@@ -1,35 +1,89 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link as RouterLink, Outlet, useLocation } from 'react-router'
-import { ChevronRight, GlassWater, House, MapPin, Menu, MessageCircle, Newspaper, Phone, X } from 'lucide-react'
-import { OFFICE } from '../data/locations'
-import { NAV, SITE } from '../data/site'
-import { useAudience } from '../lib/audience'
+import { useEffect, useRef, useState } from 'react'
+import { Link as RouterLink, Navigate, Outlet, useLocation } from 'react-router'
+import { GlassWater, House, MapPin, MessageCircle, Sparkles } from 'lucide-react'
+import { saveAgeDestination, useAudience } from '../lib/audience'
 import { useConsent } from '../lib/consent'
-import { Link, NavLink, localize, stripLang, useLang } from '../lib/i18n'
-import { tie } from '../lib/tie'
-import { AgeGate } from './AgeGate'
+import { Link, NavLink, localize, useLang } from '../lib/i18n'
+import { THEME_LIST, themeOf, useSyncThemeAttribute, useTheme, withTheme } from '../lib/theme'
 import { CookieBanner, CookieSettings } from './Cookies'
-import { KhitBand } from './Khit'
-import { Logo } from './Logo'
-import { FacebookIcon, InstagramIcon, LineIcon } from './SocialIcons'
+import { KhitBand, KhitMotif } from './Khit'
 import { Warning } from './Warning'
-import './Layout.css'
 
-function useScrollOnNavigate() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
-      if (el) {
-        el.scrollIntoView()
-        return
-      }
-    }
-    window.scrollTo(0, 0)
-  }, [pathname, hash])
+export const HEADER_NAV = [
+  { to: '/home/', th: 'หน้าแรก', en: 'Home' },
+  { to: '/products/', th: 'ผลิตภัณฑ์', en: 'Products' },
+  { to: '/pairing/', th: 'จับคู่เครื่องดื่ม', en: 'Pairing' },
+  { to: '/branches/', th: 'สาขา/จุดจำหน่าย', en: 'Branches' },
+  { to: '/news/', th: 'บทความ/ข่าว', en: 'News' },
+  { to: '/story/', th: 'เรื่องราวของเรา', en: 'Our Story' },
+  { to: '/portfolio/', th: 'Portfolio', en: 'Portfolio' },
+  { to: '/partners/', th: 'พาร์ทเนอร์', en: 'Partners' },
+  { to: '/catering/', th: 'จัดเลี้ยง', en: 'Catering' },
+  { to: '/contact/', th: 'ติดต่อเรา', en: 'Contact' },
+] as const
+
+export const FOOTER_NAV = [
+  { to: '/home/', th: 'หน้าแรก', en: 'Home' },
+  { to: '/products/', th: 'ผลิตภัณฑ์', en: 'Products' },
+  { to: '/pairing/', th: 'จับคู่เครื่องดื่ม', en: 'Pairing' },
+  { to: '/branches/', th: 'สาขา', en: 'Branches' },
+  { to: '/news/', th: 'บทความ', en: 'News' },
+  { to: '/story/', th: 'เรื่องราวของเรา', en: 'Our Story' },
+  { to: '/portfolio/', th: 'Portfolio', en: 'Portfolio' },
+  { to: '/partners/', th: 'พาร์ทเนอร์', en: 'Partners' },
+  { to: '/catering/', th: 'จัดเลี้ยง', en: 'Catering' },
+  { to: '/contact/', th: 'ติดต่อเรา', en: 'Contact' },
+] as const
+
+const KB_DEST_KEY = 'keyboardDestination'
+
+export function markKeyboardNavigation(dest: string) {
+  try {
+    sessionStorage.setItem(KB_DEST_KEY, dest)
+  } catch {
+    /* ignore */
+  }
 }
 
-/** The page's language on <html>, so screen readers and browsers read Thai as Thai and English as English */
+export function LangSwitch() {
+  const { lang } = useLang()
+  const { pathname, search, hash } = useLocation()
+  const activeTheme = themeOf(pathname)
+  const thTarget = localize(pathname, 'th', activeTheme)
+  const enTarget = localize(pathname, 'en', activeTheme)
+  return (
+    <div className="lang-switch" role="group" aria-label={lang === 'en' ? 'Language' : 'ภาษา'}>
+      <RouterLink to={thTarget + search + hash} lang="th" hrefLang="th" aria-current={lang === 'th' ? 'true' : undefined}>
+        ไทย
+      </RouterLink>
+      <RouterLink to={enTarget + search + hash} lang="en" hrefLang="en" aria-current={lang === 'en' ? 'true' : undefined} title="English">
+        EN
+      </RouterLink>
+    </div>
+  )
+}
+
+export function ThemeSwitcher() {
+  const { pathname, search, hash } = useLocation()
+  const { t } = useLang()
+  const active = themeOf(pathname) ?? '1'
+  return (
+    <nav className="theme-switcher" aria-label={t('สลับธีมตัวอย่าง', 'Switch preview theme')}>
+      <span className="theme-switcher__label">{t('เทียบธีม:', 'Theme:')}</span>
+      {THEME_LIST.map((item) => (
+        <RouterLink
+          key={item.id}
+          to={withTheme(pathname, item.id) + search + hash}
+          aria-current={active === item.id ? 'true' : undefined}
+        >
+          <span className="theme-switcher__dot" style={{ background: item.swatches[0] }} aria-hidden="true" />
+          <span>/{item.id}</span>
+        </RouterLink>
+      ))}
+    </nav>
+  )
+}
+
 function useDocumentLang() {
   const { lang } = useLang()
   useEffect(() => {
@@ -37,82 +91,97 @@ function useDocumentLang() {
   }, [lang])
 }
 
-/** ไทย | EN, each pointing at the same page in that language (UC03) */
-function LangSwitch() {
-  const { lang } = useLang()
-  const { pathname, search, hash } = useLocation()
-  const base = stripLang(pathname)
-  return (
-    <div className="lang-switch" role="group" aria-label={lang === 'en' ? 'Language' : 'ภาษา'}>
-      <RouterLink to={localize(base, 'th') + search + hash} lang="th" hrefLang="th" aria-current={lang === 'th' ? 'true' : undefined}>
-        ไทย
-      </RouterLink>
-      <RouterLink to={localize(base, 'en') + search + hash} lang="en" hrefLang="en" aria-current={lang === 'en' ? 'true' : undefined} title="English">
-        EN
-      </RouterLink>
-    </div>
-  )
+function useNavigationEffects() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      const link = target?.closest('a[href]') as HTMLAnchorElement | null
+      if (
+        event.key === 'Enter' &&
+        link &&
+        link.origin === location.origin &&
+        !link.hash &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
+        !event.altKey
+      ) {
+        markKeyboardNavigation(link.pathname)
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (el) {
+        el.scrollIntoView()
+        return
+      }
+    } else {
+      window.scrollTo(0, 0)
+    }
+
+    let kbDest: string | null = null
+    try {
+      kbDest = sessionStorage.getItem(KB_DEST_KEY)
+      sessionStorage.removeItem(KB_DEST_KEY)
+    } catch {
+      /* ignore */
+    }
+    const normalize = (p: string) => (p.endsWith('/') ? p : `${p}/`)
+    if (kbDest === '*' || (kbDest && normalize(kbDest) === normalize(pathname))) {
+      const heading = document.querySelector<HTMLElement>('main h1')
+      if (heading) {
+        if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1
+        heading.focus()
+      }
+    }
+  }, [pathname, hash])
 }
 
-/**
- * How many menu items fit in the header from the left, so the rest can wait behind the menu button
- * ("priority+" menu). Widths come from an invisible copy of the whole menu, so items that are hidden
- * can still be measured; the count updates whenever the space changes.
- */
-function useMenuFit(nav: React.RefObject<HTMLElement | null>, ghost: React.RefObject<HTMLUListElement | null>, lang: string) {
-  const [fit, setFit] = useState(NAV.length)
-  useLayoutEffect(() => {
-    const box = nav.current
-    const copy = ghost.current
-    if (!box || !copy || typeof ResizeObserver === 'undefined') return
-    const measure = () => {
-      const room = box.clientWidth
-      const gap = parseFloat(getComputedStyle(copy).columnGap) || 0
-      let used = 0
-      let n = 0
-      for (const li of Array.from(copy.children)) {
-        const w = li.getBoundingClientRect().width
-        if (used + (n ? gap : 0) + w > room) break
-        used += (n ? gap : 0) + w
-        n++
-      }
-      setFit(n)
-    }
-    measure()
-    const watch = new ResizeObserver(measure)
-    watch.observe(box)
-    document.fonts?.ready.then(measure)
-    return () => watch.disconnect()
-  }, [nav, ghost, lang])
-  return fit
+export function DemoTopBar() {
+  const { t } = useLang()
+  const theme = useTheme()
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        {t('ข้ามไปยังเนื้อหาหลัก', 'Skip to main content')}
+      </a>
+      <div className="demo-bar">
+        <div className="container demo-bar__inner">
+          <p className="demo-bar__text">
+            {t(
+              `${theme.nameTh} · โครงสร้างเดโมและรายการข้อมูลที่ขอจากบริษัท (A–K) ภาพและข้อความเป็นตัวอย่าง`,
+              `${theme.nameEn} · Wireframe showing all client data slots (A–K). Sample placeholders only.`,
+            )}
+          </p>
+          <ThemeSwitcher />
+        </div>
+      </div>
+    </>
+  )
 }
 
 function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  const { lang, t, pick } = useLang()
-  const menuBtn = useRef<HTMLButtonElement>(null)
-  const navBox = useRef<HTMLElement>(null)
-  const navCopy = useRef<HTMLUListElement>(null)
-  const fit = useMenuFit(navBox, navCopy, lang)
-  const more = fit < NAV.length
+  const { t, pick } = useLang()
+  const theme = useTheme()
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => setOpen(false), [pathname])
-  // everything fits again on a wide screen: nothing left to show behind the button
-  useEffect(() => {
-    if (!more && window.matchMedia?.('(min-width: 761px)').matches) setOpen(false)
-  }, [more])
-  // the open menu covers the page, so the page behind it shouldn't scroll
-  useEffect(() => {
-    document.documentElement.classList.toggle('menu-open', open)
-    return () => document.documentElement.classList.remove('menu-open')
-  }, [open])
+
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
         setOpen(false)
-        menuBtn.current?.focus()
+        toggleRef.current?.focus()
       }
     }
     document.addEventListener('keydown', onKey)
@@ -120,109 +189,153 @@ function Header() {
   }, [open])
 
   return (
-    <>
-      <header className={more ? 'site-header site-header--more' : 'site-header'}>
-        <div className="site-header__bar wrap">
-          <Link to="/" className="site-header__logo" aria-label={t(`${SITE.brand} หน้าแรก`, `${SITE.brandEn} home`)}>
-            <Logo />
-          </Link>
-          <nav ref={navBox} className="site-nav" aria-label={t('เมนูหลัก', 'Main menu')}>
-            <ul>
-              {NAV.slice(0, fit).map((n) => (
-                <li key={n.to}>
-                  <NavLink to={n.to}>{pick(n)}</NavLink>
-                </li>
-              ))}
-            </ul>
-            <div className="site-nav__measure" aria-hidden="true">
-              <ul ref={navCopy} className="site-nav__ruler">
-                {NAV.map((n) => (
-                  <li key={n.to}>
-                    <span>{pick(n)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </nav>
+    <header className="site-header">
+      <div className="container head-row">
+        <Link className="brand" to="/home/" aria-label={t('บุญบ้านหวานใจ ไปหน้าแรก', 'Boon Baan Waanjai home')}>
+          <span className="brand-mark" aria-hidden="true">
+            {theme.id === '1' ? (
+              <KhitMotif name="heart" size={24} color={theme.heartColor} />
+            ) : (
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '21px', lineHeight: 1, color: theme.heartColor }}>บ</span>
+            )}
+          </span>
+          <span>
+            <span className="brand-name">{t('บุญบ้านหวานใจ', 'Boon Baan Waanjai')}</span>
+            <span className="brand-note">{t('ชื่อและโลโก้ตัวอย่าง [A1/A4] · แบบเดโม', 'Sample brand & logo [A1/A4] · Demo')}</span>
+          </span>
+        </Link>
+
+        <nav className="primary-nav" id="primary-nav" aria-label={t('เมนูหลัก', 'Main menu')} data-open={String(open)} hidden={!open}>
+          {HEADER_NAV.map((item) => (
+            <NavLink key={item.to} to={item.to} end={item.to === '/home/'}>
+              {pick(item)}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="head-tools">
           <LangSwitch />
-          <a className="btn btn--line btn--small site-header__line" href={SITE.lineUrl} target="_blank" rel="noopener noreferrer">
-            <LineIcon />
-            <span className="site-header__line-text">{t('แอด LINE', 'LINE')}</span>
-            <span className="sr-only"> {t('(เปิดหน้าต่างใหม่)', '(opens in a new window)')}</span>
-          </a>
           <button
-            ref={menuBtn}
+            ref={toggleRef}
+            className="menu-toggle"
+            id="menu-toggle"
             type="button"
-            className="site-header__menu"
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            aria-controls="primary-nav"
+            aria-label={t('เปิดเมนูหลัก', 'Open main menu')}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            <span>{open ? t('ปิด', 'Close') : t('เมนู', 'Menu')}</span>
+            <span aria-hidden="true">{t('เมนู', 'Menu')}</span>
+            <span aria-hidden="true">{open ? '−' : '+'}</span>
           </button>
         </div>
-      </header>
-      {/* outside <header>: its backdrop blur would trap this fixed sheet inside the header box */}
-      <nav id="mobile-nav" className="mobile-nav" aria-label={t('เมนูหลัก', 'Main menu')} hidden={!open}>
-        <div className="wrap mobile-nav__inner">
-          <ul className="mobile-nav__list">
-            <li>
-              <NavLink to="/" end>
-                {t('หน้าแรก', 'Home')}
-                <ChevronRight aria-hidden="true" />
-              </NavLink>
-            </li>
-            {NAV.map((n) => (
-              <li key={n.to}>
-                <NavLink to={n.to}>
-                  {pick(n)}
-                  <ChevronRight aria-hidden="true" />
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-          <div className="mobile-nav__quick">
-            <a className="btn btn--line mobile-nav__line" href={SITE.lineUrl} target="_blank" rel="noopener noreferrer">
-              <LineIcon /> {t(`แอด LINE ${SITE.lineId}`, `Add us on LINE ${SITE.lineId}`)}
-              <span className="sr-only"> {t('(เปิดหน้าต่างใหม่)', '(opens in a new window)')}</span>
-            </a>
-            <a className="btn btn--ghost mobile-nav__call" href={SITE.phoneHref}>
-              <Phone aria-hidden="true" /> {t(`โทร ${SITE.phone}`, `Call ${SITE.phone}`)}
-            </a>
-            <p className="mobile-nav__lang">
-              <span>{t('ภาษา', 'Language')}</span>
-              <LangSwitch />
-            </p>
-            <ul className="mobile-nav__social" aria-label={t('ติดตาม', 'Follow us')}>
-              <li>
-                <a href={SITE.facebook.url} target="_blank" rel="noopener noreferrer">
-                  <FacebookIcon /> Facebook
-                </a>
-              </li>
-              <li>
-                <a href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">
-                  <InstagramIcon /> Instagram
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
-    </>
+      </div>
+      {theme.id === '1' && (
+        <KhitBand
+          motifs={['diamond', 'flower', 'heart', 'flower']}
+          weft={theme.khitWeft}
+          accent={theme.khitAccent}
+          cell={3}
+          className="site-header__khit"
+        />
+      )}
+    </header>
   )
 }
 
-/**
- * Phones only: the five places people go most, in thumb reach at the bottom of the screen. It hides
- * while someone is typing, so it never sits on top of a form field above the on-screen keyboard.
- */
-function TabBar() {
+function Footer() {
+  const { audience, isAdult } = useAudience()
+  const { openSettings } = useConsent()
+  const { t, pick } = useLang()
+  const theme = useTheme()
+
+  return (
+    <footer className="site-footer" id="site-footer">
+      {theme.id === '1' && <KhitBand motifs={['diamond', 'flower', 'heart', 'flower']} weft={theme.khitWeft} accent={theme.khitAccent} cell={5} />}
+      <div className="site-footer__inner">
+        <div className="container footer-grid">
+          <div>
+            <h2 className="footer-title">{t('บุญบ้านหวานใจ', 'Boon Baan Waanjai')}</h2>
+            <p className="footer-copy">
+              {t(
+                'ชื่อบริษัท (ไทย/อังกฤษ) [A1] · ที่อยู่ เบอร์โทร อีเมล เวลาทำการ [A2] · ลิงก์โซเชียล [A3] รอข้อมูลยืนยันจากบริษัท',
+                'Official company/brand name (TH/EN) [A1] · Address, phone, email & hours [A2] · Social links [A3] awaiting confirmation.',
+              )}
+            </p>
+            <div className="footer-social-tags" aria-label={t('ช่องทางโซเชียล (รอข้อมูลจริง)', 'Social channels (pending)')}>
+              <span className="footer-pill">Facebook Page · รอลิงก์ [A3]</span>
+              <span className="footer-pill">Instagram · รอลิงก์ [A3]</span>
+              <span className="footer-pill">LINE OA · รอลิงก์ [A3]</span>
+            </div>
+          </div>
+          <nav className="footer-nav" aria-label={t('ลิงก์ส่วนท้าย', 'Footer links')}>
+            {FOOTER_NAV.map((item) => (
+              <Link key={item.to} to={item.to}>
+                {pick(item)}
+              </Link>
+            ))}
+          </nav>
+
+          {isAdult && (
+            <div className="footer-warning">
+              <p className="footer-warning__slot">
+                {t('พื้นที่ข้อความคำเตือนตามกฎหมายเครื่องดื่มแอลกอฮอล์ (แสดงทุกหน้าสำหรับอายุ 20+) [K2]', 'Alcohol legal warning slot (shown on every page for 20+) [K2]')}
+              </p>
+              <Warning index={2} compact />
+            </div>
+          )}
+
+          <div className="footer-contact">
+            <div className="footer-legal-row">
+              <span>
+                {audience === 'adult'
+                  ? t('สถานะปัจจุบัน: อายุ 20 ปีขึ้นไป (แสดงครบทุกหมวด)', 'Current mode: Aged 20+ (showing all categories)')
+                  : t('สถานะปัจจุบัน: อายุต่ำกว่า 20 ปี (เฉพาะหมวดไม่มีแอลกอฮอล์และสินค้าวัฒนธรรม)', 'Current mode: Under 20 (non-alcoholic & cultural categories only)')}
+              </span>
+              <div className="footer-legal-links">
+                <RouterLink to="/">{t('ดูเปรียบเทียบ 3 ธีม', 'Compare all 3 themes')}</RouterLink>
+                <Link to="/">{t('เปลี่ยนช่วงอายุ', 'Change age mode')}</Link>
+                <Link to="/privacy/">{t('นโยบายความเป็นส่วนตัวและคุกกี้ [I3]', 'Privacy & cookie policy [I3]')}</Link>
+                <button type="button" className="footer-link-btn" onClick={openSettings}>
+                  {t('ตั้งค่าคุกกี้', 'Cookie settings')}
+                </button>
+              </div>
+            </div>
+            <p className="footer-disclaimer">
+              {t(
+                'บริษัทและข้อมูลติดต่อเป็นข้อความชั่วคราว ยังไม่ใช่ข้อมูลสำหรับเผยแพร่ · เว็บไซต์เฟสนี้ไม่แสดงราคาสินค้าและไม่จำหน่ายออนไลน์ [K1]',
+                'Company details are temporary sample placeholders. This phase displays no prices and does not sell alcohol online [K1].',
+              )}
+            </p>
+          </div>
+
+          <details className="ux-advice" id="ux-advice">
+            <summary>{t('คำแนะนำ UX สำหรับแบบเดโมนี้ ไม่ใช่ข้อความเว็บไซต์จริง', 'UX & handover note for this prototype (not live website copy)')}</summary>
+            <p>
+              {t(
+                'โครงสร้างทุกหน้าและป้ายรหัส [A1–K2] จัดทำขึ้นเพื่อให้ทางบริษัทตรวจสอบตำแหน่งข้อมูลที่ต้องส่งมอบตามเอกสารขอข้อมูล มีให้เปรียบเทียบ 3 ธีม (/1, /2, /3) โดยใช้เนื้อหาและ flow เดียวกันทั้งหมด',
+                'Every page and [A1–K2] marker maps directly to the client request sheet. Three distinct brand themes (/1, /2, /3) share 100% of the same structure and flows.',
+              )}
+            </p>
+          </details>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+function MobileDock() {
   const { t } = useLang()
+
   useEffect(() => {
     const isField = (el: EventTarget | null) =>
-      el instanceof HTMLElement && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || (el.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'submit'].includes((el as HTMLInputElement).type)))
-    const onIn = (e: FocusEvent) => isField(e.target) && document.documentElement.classList.add('typing')
+      el instanceof HTMLElement &&
+      (el.tagName === 'TEXTAREA' ||
+        el.tagName === 'SELECT' ||
+        (el.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'submit'].includes((el as HTMLInputElement).type)))
+    const onIn = (e: FocusEvent) => {
+      if (isField(e.target)) document.documentElement.classList.add('typing')
+    }
     const onOut = () => document.documentElement.classList.remove('typing')
     document.addEventListener('focusin', onIn)
     document.addEventListener('focusout', onOut)
@@ -232,154 +345,50 @@ function TabBar() {
       onOut()
     }
   }, [])
-  const tabs = [
-    { to: '/', end: true, icon: <House aria-hidden="true" />, label: t('หน้าแรก', 'Home') },
-    { to: '/products', icon: <GlassWater aria-hidden="true" />, label: t('ผลิตภัณฑ์', 'Products') },
-    { to: '/locations', icon: <MapPin aria-hidden="true" />, label: t('หาซื้อ', 'Shops') },
-    { to: '/articles', icon: <Newspaper aria-hidden="true" />, label: t('ข่าวสาร', 'News') },
-    { to: '/contact', icon: <MessageCircle aria-hidden="true" />, label: t('ติดต่อ', 'Contact') },
+
+  const items = [
+    { to: '/home/', end: true, icon: <House size={20} aria-hidden="true" />, label: t('หน้าแรก', 'Home') },
+    { to: '/products/', end: false, icon: <GlassWater size={20} aria-hidden="true" />, label: t('สินค้า', 'Products') },
+    { to: '/pairing/', end: false, icon: <Sparkles size={20} aria-hidden="true" />, label: t('จับคู่', 'Pairing') },
+    { to: '/branches/', end: false, icon: <MapPin size={20} aria-hidden="true" />, label: t('สาขา', 'Branches') },
+    { to: '/contact/', end: false, icon: <MessageCircle size={20} aria-hidden="true" />, label: t('ติดต่อ', 'Contact') },
   ]
+
   return (
-    <nav className="tabbar" aria-label={t('ทางลัด', 'Shortcuts')}>
-      <ul>
-        {tabs.map((x) => (
-          <li key={x.to}>
-            <NavLink to={x.to} end={x.end}>
-              <span className="tabbar__icon">{x.icon}</span>
-              <span>{x.label}</span>
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+    <nav className="mobile-dock" aria-label={t('แถบนำทางด่วนบนมือถือ', 'Mobile quick navigation')}>
+      {items.map((item) => (
+        <NavLink key={item.to} to={item.to} end={item.end} className="mobile-dock__item">
+          <span className="mobile-dock__icon">{item.icon}</span>
+          <span className="mobile-dock__label">{item.label}</span>
+        </NavLink>
+      ))}
     </nav>
   )
 }
 
-function Footer() {
-  const { audience, isAdult, reset } = useAudience()
-  const { openSettings } = useConsent()
-  const { lang, t, pick } = useLang()
-  const year = new Date().getFullYear() + (lang === 'th' ? 543 : 0)
-  return (
-    <footer className="site-footer">
-      <KhitBand motifs={['diamond', 'flower', 'heart', 'flower']} cell={5} />
-      <div className="wrap site-footer__grid">
-        <div className="site-footer__about">
-          <Logo tone="light" />
-          <p>
-            {t(
-              tie('สาโทข้าวเหนียวจากขอนแก่น เครื่องดื่มทุ่งหอมที่ไม่มีแอลกอฮอล์ และเรื่องเล่าอีสานที่อยากให้เพื่อนเล่าต่อ'),
-              'Sticky-rice sato from Khon Kaen, alcohol-free Thung Hom drinks, and Isan stories worth passing on to a friend.',
-            )}
-          </p>
-        </div>
-        <nav aria-label={t('เมนูท้ายเว็บ', 'Footer menu')}>
-          <h2 className="site-footer__h">{t('เมนู', 'Menu')}</h2>
-          <ul>
-            {NAV.map((n) => (
-              <li key={n.to}>
-                <Link to={n.to}>{pick(n)}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <h2 className="site-footer__h">{t('ติดต่อ', 'Contact')}</h2>
-          <ul>
-            <li>
-              <a href={SITE.phoneHref}>{SITE.phone}</a>
-            </li>
-            <li>
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            </li>
-            <li>LINE {SITE.lineId}</li>
-            <li>{pick(OFFICE.address)}</li>
-          </ul>
-        </div>
-        <div>
-          <h2 className="site-footer__h">{t('ติดตาม', 'Follow')}</h2>
-          <ul className="site-footer__social">
-            <li>
-              <a href={SITE.facebook.url} target="_blank" rel="noopener noreferrer">
-                <FacebookIcon /> Facebook
-              </a>
-            </li>
-            <li>
-              <a href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">
-                <InstagramIcon /> Instagram
-              </a>
-            </li>
-            <li>
-              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer">
-                <LineIcon /> LINE OA
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="wrap site-footer__legal">
-        {isAdult && <Warning index={2} compact />}
-        <p className="site-footer__mode">
-          {audience === 'adult' && t('กำลังแสดงทุกหมวด สำหรับผู้มีอายุ 20 ปีขึ้นไป', 'Showing everything, for visitors aged 20 and over.')}
-          {audience === 'minor' && t('กำลังแสดงเฉพาะเครื่องดื่มไม่มีแอลกอฮอล์และของที่ระลึก', 'Showing alcohol-free drinks and merchandise only.')}
-          {audience && (
-            <>
-              {' '}
-              <button type="button" className="linklike" onClick={reset}>
-                {t('ยืนยันอายุใหม่', 'Confirm your age again')}
-              </button>
-            </>
-          )}
-        </p>
-        <ul className="site-footer__links">
-          <li>
-            <Link to="/privacy">{t('นโยบายความเป็นส่วนตัว', 'Privacy policy')}</Link>
-          </li>
-          <li>
-            <button type="button" className="linklike" onClick={openSettings}>
-              {t('ตั้งค่าคุกกี้', 'Cookie settings')}
-            </button>
-          </li>
-          <li>
-            <Link to="/partners#apply">{t('สมัครเป็นพาร์ทเนอร์', 'Become a partner')}</Link>
-          </li>
-        </ul>
-        <p className="site-footer__copy">
-          {t(
-            `© ${year} ${SITE.company} ไม่จำหน่ายเครื่องดื่มแอลกอฮอล์ผ่านช่องทางออนไลน์ และไม่จำหน่ายให้ผู้มีอายุต่ำกว่า 20 ปี`,
-            `© ${year} ${SITE.companyEn} We do not sell alcohol online or to anyone under 20.`,
-          )}
-        </p>
-        {SITE.sampleContent && (
-          <p className="site-footer__sample">
-            {t(
-              'เว็บต้นแบบ: ข้อมูลสินค้า สาขา ที่อยู่ เบอร์โทร พาร์ทเนอร์ และผลงานเป็นข้อมูลตัวอย่าง ภาพถ่ายจาก Wikimedia Commons',
-              'Prototype site: products, branches, addresses, phone numbers, partners and past work are sample content. Photos from Wikimedia Commons.',
-            )}{' '}
-            <Link to="/privacy#credits">{t('ดูเครดิตภาพ', 'Photo credits')}</Link>
-          </p>
-        )}
-      </div>
-    </footer>
-  )
-}
-
 export function Layout() {
-  useScrollOnNavigate()
+  const { audience } = useAudience()
+  const { lang } = useLang()
+  const { pathname, search, hash } = useLocation()
+  const activeTheme = themeOf(pathname) ?? '1'
+  useSyncThemeAttribute(activeTheme)
   useDocumentLang()
-  const { t } = useLang()
+  useNavigationEffects()
+
+  if (audience === null) {
+    saveAgeDestination(pathname + search + hash)
+    return <Navigate to={lang === 'en' ? `/${activeTheme}/en/` : `/${activeTheme}/`} replace />
+  }
+
   return (
     <>
-      <a className="skip-link" href="#main">
-        {t('ข้ามไปยังเนื้อหา', 'Skip to content')}
-      </a>
+      <DemoTopBar />
       <Header />
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />
-      <TabBar />
-      <AgeGate />
+      <MobileDock />
       <CookieBanner />
       <CookieSettings />
     </>
